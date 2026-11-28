@@ -34,7 +34,7 @@ const bezKvacica = (t: string) =>
 const pretraga =
   lokacija.grupa === 'Autoput'
     ? null
-    : `Tražite „slep sluzbu“ ${bezKvacica(lokacija.uMestu)}? Šlep Stojanović dolazi 0–24h – pozovite 063 55 85 81 ili pošaljite lokaciju preko Vibera ili WhatsApp-a.`;
+    : `Tražite slep sluzbu ${bezKvacica(lokacija.uMestu)}? Šlep Stojanović dolazi 0–24h – pozovite 063 55 85 81 ili pošaljite lokaciju preko Vibera ili WhatsApp-a.`;
 const url = new URL(`/lokacije/${lokacija.slug}`, Astro.site ?? 'https://slepstojanovic.rs').href;
 const sheme: object[] = [
   schemaFirma(),
