@@ -113,6 +113,10 @@ const grupe = ['Srem', 'Beograd', 'Autoput'] as const;
           Sedište nam je u Starim Banovcima. Pokrivamo celu okolinu Banovaca i Beograd, a vozila prevozimo i po celoj
           Srbiji i Evropi.
         </p>
+        <p class="napomena-pretraga">
+          Tražite slep sluzbu u blizini? Šlep Stojanović je slep sluzba 0–24h za Zemun, Batajnicu, Novi Beograd, Pazovu,
+          Inđiju i autoput Beograd–Novi Sad – pozovite ili pošaljite lokaciju i krećemo.
+        </p>
         {
           grupe.map((g) => (
             <div class="grupa">
@@ -184,6 +188,9 @@ const grupe = ['Srem', 'Beograd', 'Autoput'] as const;
     gap: 24px;
     align-items: center;
     justify-content: space-between;
+  }
+  .napomena-pretraga {
+    margin-bottom: 20px;
   }
   .recenzije__red .podnaslov {
     margin: 0;
