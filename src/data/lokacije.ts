@@ -259,7 +259,7 @@ export const lokacije: Lokacija[] = [
       'Sedište nam je u Starim Banovcima, između dva autoputa. Na autoputu Beograd–Novi Sad najčešće intervenišemo na deonici od Beograda, preko Batajnice i Pazove, do Inđije, a dolazimo i dalje – do Novog Sada i po celoj Srbiji.',
       'Na autoputu Beograd–Zagreb (E70) najčešće radimo na deonici od Novog Beograda, preko petlje Dobanovci i Surčina, do naplatne stanice Šimanovci i izlaza za Pećince, a po potrebi i dalje ka Rumi i Sremskoj Mitrovici. Dolazimo i na obilaznicu oko Beograda.',
       'Ako vam vozilo stane na autoputu: uključite sva četiri pokazivača pravca, obucite prsluk, postavite trougao i sklonite se iza zaštitne ograde. Zatim nas pozovite i recite smer i približno mesto (najbliži izlaz ili kilometar).',
-      'Tražite slep sluzbu na autoputu ili u blizini? Naša slep sluzba radi 0–24h, i noću, vikendom i praznikom – pozovite 063 55 85 81 ili pošaljite lokaciju preko Vibera ili WhatsApp-a.',
+      'Tražite „slep sluzbu“ na autoputu ili u blizini? Naša šlep služba radi 0–24h, i noću, vikendom i praznikom – pozovite 063 55 85 81 ili pošaljite lokaciju preko Vibera ili WhatsApp-a.',
     ],
     okolina: ['Batajnica', 'Nova Pazova', 'Inđija', 'Dobanovci', 'Pećinci i Šimanovci'],
     grupa: 'Autoput',
