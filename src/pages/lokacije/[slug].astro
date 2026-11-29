@@ -27,14 +27,10 @@ const okolina = lokacija.okolina
 const pitanja = pitanjaLokacija[lokacija.slug] ?? [];
 // Najviše 2 slike po lokaciji – prva je najnovija.
 const slikeMesta = (lokacija.slike ?? []).slice(0, 2).map((k) => slike[k]);
-// Jedna rečenica bez kvačica – ljudi tako najčešće kucaju („slep sluzba stara pazova“).
-const bezKvacica = (t: string) =>
-  t.replace(/đ/g, 'dj').replace(/Đ/g, 'Dj').replace(/[čć]/g, 'c').replace(/[ČĆ]/g, 'C')
-    .replace(/š/g, 's').replace(/Š/g, 'S').replace(/ž/g, 'z').replace(/Ž/g, 'Z');
 const pretraga =
   lokacija.grupa === 'Autoput'
     ? null
-    : `Tražite slep sluzbu ${bezKvacica(lokacija.uMestu)}? Šlep Stojanović dolazi 0–24h – pozovite 063 55 85 81 ili pošaljite lokaciju preko Vibera ili WhatsApp-a.`;
+    : `Treba vam šlep služba ${lokacija.uMestu}? Šlep Stojanović dolazi 0–24h – pozovite 063 55 85 81 ili pošaljite lokaciju preko Vibera ili WhatsApp-a.`;
 const url = new URL(`/lokacije/${lokacija.slug}`, Astro.site ?? 'https://slepstojanovic.rs').href;
 const sheme: object[] = [
   schemaFirma(),
