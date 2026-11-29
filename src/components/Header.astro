@@ -39,7 +39,7 @@ const jezikDugme = en
       <Image src={logoSlika} alt={`${firma.ime} logo`} width={120} height={90} loading="eager" />
       <span class="logo__tekst">
         <strong>{firma.ime}</strong>
-        <span>{en ? 'Belgrade area · 24/7' : `${firma.podnaslov} · 0–24h`}</span>
+        <span>{en ? 'Belgrade area · 24/7' : <>{firma.podnaslov} · <span class="bez-preloma">0–24h</span></>}</span>
       </span>
     </a>
 
@@ -103,6 +103,9 @@ const jezikDugme = en
   .logo__tekst span {
     font-size: 0.78rem;
     color: var(--siva-tekst);
+  }
+  .logo__tekst .bez-preloma {
+    white-space: nowrap;
   }
   .meni-desktop {
     display: none;
