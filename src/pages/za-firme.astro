@@ -1,0 +1,144 @@
+---
+import Osnovni from '../layouts/Osnovni.astro';
+import HeroMali from '../components/HeroMali.astro';
+import KontaktDugmad from '../components/KontaktDugmad.astro';
+import CtaTraka from '../components/CtaTraka.astro';
+import Faq from '../components/Faq.astro';
+import { firma } from '../data/firma';
+import { schemaFirma, schemaPitanja } from '../data/schema';
+
+const mrvice = [
+  { naziv: 'Početna', url: '/' },
+  { naziv: 'Za firme', url: '/za-firme' },
+];
+
+const kome = [
+  { naziv: 'Auto placevi', opis: 'prevoz vozila na tehnički pregled, do servisa, perionice ili kupca' },
+  { naziv: 'Auto servisi i limarije', opis: 'dovoz vozila klijenata koja ne mogu sama da dođu, i vraćanje posle popravke' },
+  { naziv: 'Rent-a-car i firme sa voznim parkom', opis: 'kvarovi na terenu, prebacivanje vozila između lokacija i do aerodroma' },
+  { naziv: 'Auto otpadi', opis: 'preuzimanje neispravnih i havarisanih vozila' },
+];
+
+const prednosti = [
+  'Fiskalni račun za svaku vožnju',
+  'Plaćanje preko računa',
+  'Dostupni 0–24h, i vikendom i praznikom',
+  'Cenu kažemo pre polaska – za redovne relacije dogovaramo stalnu cenu',
+  'Na zahtev šaljemo slike vozila pri utovaru i istovaru',
+  'Sedište u Starim Banovcima – brzo stižemo u Pazovu, Batajnicu, Zemun, Surčin i Inđiju',
+];
+
+const pitanja = [
+  {
+    pitanje: 'Da li izdajete račun firmi?',
+    odgovor:
+      'Da. Za svaku vožnju izdajemo fiskalni račun, a za firme postoji i mogućnost plaćanja preko računa. Pri dogovoru nam pošaljite podatke firme (naziv i PIB).',
+  },
+  {
+    pitanje: 'Možemo li da dogovorimo stalnu cenu za redovne vožnje?',
+    odgovor:
+      'Da. Za relacije koje se ponavljaju – npr. plac → tehnički pregled ili servis → kupac – dogovaramo stalnu cenu, pa ne morate da pitate svaki put.',
+  },
+  {
+    pitanje: 'Koja vozila prevozite?',
+    odgovor:
+      'Automobile, SUV i džip vozila, kombije i laka dostavna vozila i motore – neispravna, havarisana ili vozila bez tablica. Vozilo bez ključa ili sa blokiranim točkovima utovarujemo pomoću hidrauličnih kolica.',
+  },
+  {
+    pitanje: 'Kako da počnemo saradnju?',
+    odgovor: `Pozovite nas na ${firma.telefon} ili pišite na ${firma.email}. Dogovorimo relacije i način plaćanja, i od tada nas zovete kad vam zatreba vozilo.`,
+  },
+];
+---
+
+<Osnovni
+  title="Šlep za firme – auto placevi, servisi, rent-a-car | Šlep Stojanović"
+  description="Šlep usluge za firme: auto placeve, servise, limarije, rent-a-car i otpade. Fiskalni račun, plaćanje preko računa, 0–24h. Srem i Beograd. 063 55 85 81."
+  mrvice={mrvice}
+  schema={[schemaFirma(), schemaPitanja(pitanja)]}
+>
+  <HeroMali
+    naslov="Šlep usluge za firme"
+    podnaslov="Redovan prevoz vozila za auto placeve, servise, rent-a-car i otpade – uz fiskalni račun i plaćanje preko računa."
+    mrvice={mrvice}
+  />
+
+  <section class="sekcija">
+    <div class="kontejner uzi">
+      <h2>Kome je namenjeno</h2>
+      <ul class="kome">
+        {
+          kome.map((k) => (
+            <li>
+              <strong>{k.naziv}</strong>
+              <span>{k.opis}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <h2>Zašto firme rade sa nama</h2>
+      <ul class="lista-tacke">
+        {prednosti.map((p) => <li>{p}</li>)}
+      </ul>
+
+      <div class="poziv">
+        <p>
+          Za saradnju pozovite <a href={firma.telefonLink}>{firma.telefon}</a> ili pišite na
+          <a href={`mailto:${firma.email}`}>{firma.email}</a>. Pogledajte i <a href="/cenovnik">cenovnik</a>.
+        </p>
+        <KontaktDugmad />
+      </div>
+    </div>
+  </section>
+
+  <section class="sekcija sekcija--siva">
+    <div class="kontejner uzi">
+      <Faq pitanja={pitanja} naslov="Pitanja firmi" />
+    </div>
+  </section>
+
+  <CtaTraka />
+</Osnovni>
+
+<style>
+  .uzi {
+    max-width: 820px;
+  }
+  h2 {
+    margin-top: 32px;
+  }
+  h2:first-child {
+    margin-top: 0;
+  }
+  .kome {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .kome li {
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  }
+  .kome strong {
+    display: block;
+  }
+  .kome span {
+    font-size: 0.95rem;
+    color: var(--siva-tekst);
+  }
+  .poziv {
+    margin-top: 32px;
+    padding: 20px;
+    border-radius: 12px;
+    background: var(--siva);
+  }
+  .poziv a {
+    font-weight: 800;
+    color: var(--crvena);
+  }
+</style>

@@ -90,6 +90,13 @@ export const usluge: Usluga[] = [
         ],
       },
       {
+        naslov: 'Zimi: auto ne pali, sneg i led',
+        tekst: [
+          'Na minusu najčešće otkazuju akumulator, anlaser ili dizel koji se zgusne na hladnoći. Ako auto ujutru neće da upali ni posle nekoliko pokušaja, nemojte ga mučiti – prevezemo ga do servisa ili kuće.',
+          'Po snegu i ledu radimo i noću. Ako je vozilo skliznulo u plitak kanal ili sneg pored puta, izvlačimo ga vitlom i prevozimo dalje. Javite nam tačnu lokaciju i, ako možete, pošaljite sliku preko Vibera ili WhatsApp-a.',
+        ],
+      },
+      {
         naslov: 'Pomoć na autoputu',
         tekst: [
           'Stari Banovci su između dva autoputa, pa najbrže stižemo na autoput Beograd–Novi Sad (Batajnica, Pazova, Inđija) i na autoput Beograd–Zagreb (Dobanovci, Surčin, Šimanovci, Pećinci). Dolazimo i dalje – do Novog Sada, Rume, granice i po celoj Srbiji.',
@@ -99,7 +106,7 @@ export const usluge: Usluga[] = [
     lista: {
       naslov: 'Kada nas zovu',
       stavke: [
-        'Vozilo neće da upali',
+        'Vozilo neće da upali – i zimi, kad otkaže akumulator',
         'Kvar motora ili menjača',
         'Pukla guma ili oštećen točak',
         'Saobraćajna nezgoda',
@@ -111,6 +118,16 @@ export const usluge: Usluga[] = [
       {
         pitanje: 'Da li radite noću i vikendom?',
         odgovor: 'Da. Radimo 0–24h, svakog dana u godini, uključujući vikende i praznike.',
+      },
+      {
+        pitanje: 'Auto mi ne pali na minusu – šta da radim?',
+        odgovor:
+          'Ako ni posle nekoliko pokušaja ne pali, nemojte ga više forsirati da ne istrošite akumulator do kraja. Pozovite nas – vozilo prevozimo do servisa ili kuće, i rano ujutru i noću.',
+      },
+      {
+        pitanje: 'Da li dolazite po snegu i ledu?',
+        odgovor:
+          'Da, radimo po svakom vremenu. Po snegu i ledu nam ponekad treba malo više vremena da bezbedno stignemo, pa vam pri pozivu kažemo realno vreme dolaska.',
       },
       {
         pitanje: 'Kako da vam pošaljem lokaciju?',
@@ -163,10 +180,10 @@ export const usluge: Usluga[] = [
     kratko: 'Šlepanje vozila u inostranstvo i iz inostranstva, međugradski prevoz po Srbiji.',
     title: 'Šlepanje vozila u inostranstvo i po Srbiji | Šlep Stojanović',
     description:
-      'Šlepanje vozila u inostranstvo i iz inostranstva (Mađarska, Hrvatska, EU) i međugradski prevoz po Srbiji. Cena unapred. Šlep Stojanović: 063 55 85 81.',
+      'Šlepanje vozila iz inostranstva i u inostranstvo: Mađarska, Hrvatska, Austrija, Nemačka, Grčka. Dovoz auta sa puta ili kupljenog polovnog. Šlep Stojanović: 063 55 85 81.',
     h1: 'Šlepanje vozila u inostranstvo i po Srbiji',
     uvod:
-      'Ne radimo samo lokalno. Šlepujemo vozila u inostranstvo i iz inostranstva i prevozimo ih po celoj Srbiji – od međugradskog šlepa do dovoza automobila iz Evrope.',
+      'Ne radimo samo lokalno. Šlepujemo vozila u inostranstvo i iz inostranstva i prevozimo ih po celoj Srbiji – od međugradskog šlepa do dovoza automobila iz Evrope. Van Srbije trenutno prevozimo automobile i SUV vozila.',
     sekcije: [
       {
         naslov: 'Dovoz automobila iz inostranstva',
@@ -176,10 +193,48 @@ export const usluge: Usluga[] = [
         ],
       },
       {
+        naslov: 'Auto vam je ostao na putovanju?',
+        tekst: [
+          'Pokvario vam se auto na letovanju u Grčkoj, na zimovanju ili na putu za Budimpeštu ili Beč, a morate kući? Vratite se autobusom ili avionom, a mi dovozimo vaše vozilo do servisa ili adrese u Srbiji.',
+          'Prvo proverite da li vaše osiguranje ili paket pomoći na putu pokriva vraćanje vozila. Ako ne pokriva, ili čekanje traje predugo, pozovite nas da dogovorimo termin i cenu.',
+        ],
+      },
+      {
+        naslov: 'Dovoz polovnog automobila kupljenog u inostranstvu',
+        tekst: [
+          'Kupili ste polovan automobil u Nemačkoj, Austriji ili Mađarskoj, a vozilo nema tablice, ne sme na put ili ne želite da ga vozite toliko kilometara? Preuzimamo ga kod prodavca i dovozimo na platformi.',
+          'Carinjenje i papire za uvoz rešavate sa špediterom – mi prevozimo vozilo do carinskog terminala ili adrese koju odredite.',
+        ],
+      },
+      {
         naslov: 'Primer: iz Mađarske do Zemuna',
         tekst: [
           'Vozilo je stalo na putu ka Srbiji, oko 30 km posle graničnog prelaza Horgoš, kod Segedina. Preuzeli smo ga na pumpi, utovarili na platformu i iste noći bezbedno dovezli do Zemuna.',
           'Ako vam se vozilo pokvari u inostranstvu ili blizu granice (Horgoš, Kelebija, Batrovci), a treba da stigne do Beograda ili Srema, javite se – dogovaramo termin i cenu pre polaska.',
+        ],
+      },
+      {
+        naslov: 'Šlep iz Mađarske',
+        tekst: [
+          'Najbliža i najčešća ruta: Segedin, Kečkemet i Budimpešta, preko graničnih prelaza Horgoš i Kelebija. Kraće relacije uz granicu često završimo isti dan.',
+        ],
+      },
+      {
+        naslov: 'Šlep iz Hrvatske i Slovenije',
+        tekst: [
+          'Autoputem preko graničnog prelaza Batrovci – Zagreb, Ljubljana i ostala mesta uz autoput. Termin dogovaramo unapred.',
+        ],
+      },
+      {
+        naslov: 'Šlep iz Austrije i Nemačke',
+        tekst: [
+          'Za vozila kupljena ili ostala u kvaru u Austriji i Nemačkoj dogovaramo termin i rutu unapred. Pošaljite nam adresu preuzimanja i, ako ga imate, kupoprodajni ugovor ili podatke o vozilu.',
+        ],
+      },
+      {
+        naslov: 'Šlep iz Grčke',
+        tekst: [
+          'Duža relacija preko Severne Makedonije – najčešće za automobile koji su ostali u kvaru na letovanju. Cenu i termin dogovaramo pre polaska.',
         ],
       },
       {
@@ -194,6 +249,8 @@ export const usluge: Usluga[] = [
       stavke: [
         'Srem i Beograd ↔ cela Srbija',
         'Mađarska, Hrvatska i zemlje regiona ↔ Beograd i Srem',
+        'Austrija, Nemačka i Slovenija ↔ Srbija',
+        'Grčka ↔ Srbija (vozila ostala na letovanju)',
         'Granični prelazi Horgoš, Kelebija i Batrovci',
         'Dovoz vozila iz zemalja EU',
         'Vraćanje vozila ostalog u kvaru u inostranstvu',
@@ -203,6 +260,21 @@ export const usluge: Usluga[] = [
       {
         pitanje: 'Da li prevozite vozila iz Nemačke, Austrije i drugih zemalja?',
         odgovor: 'Da, prevozimo vozila iz zemalja Evrope. Javite nam se unapred da dogovorimo termin.',
+      },
+      {
+        pitanje: 'Koja dokumenta su potrebna za prevoz iz inostranstva?',
+        odgovor:
+          'Saobraćajna dozvola i lična karta vlasnika, ili ovlašćenje ako vozilo preuzimamo bez vlasnika. Za kupljeno vozilo i kupoprodajni ugovor. Carinjenje rešavate sa špediterom.',
+      },
+      {
+        pitanje: 'Da li prevozite kombije iz inostranstva?',
+        odgovor:
+          'Van Srbije za sada prevozimo automobile i SUV vozila. Za kombije i teža vozila pozovite nas – preporučićemo vam proverenog kolegu.',
+      },
+      {
+        pitanje: 'Koliko traje prevoz iz inostranstva?',
+        odgovor:
+          'Zavisi od rute. Kraće relacije, kao Mađarska uz granicu, često završimo isti dan, a za udaljenije zemlje termin dogovaramo unapred.',
       },
       {
         pitanje: 'Koliko košta šlepanje vozila u inostranstvo?',
