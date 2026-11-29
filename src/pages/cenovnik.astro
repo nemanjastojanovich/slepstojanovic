@@ -15,12 +15,12 @@ const mrvice = [
 const cene = [
   {
     usluga: 'Lokalni šlep',
-    opis: 'Stari i Novi Banovci, Nova i Stara Pazova, Belegiš',
+    opis: 'kraće relacije',
     cena: 'od 4.000 din',
   },
   {
     usluga: 'Duže relacije',
-    opis: 'Beograd, Srem, Novi Sad i cela Srbija',
+    opis: 'Novi Sad i cela Srbija',
     cena: '80 din / km',
   },
   {
@@ -34,11 +34,6 @@ const cene = [
     cena: 'po dogovoru',
   },
   {
-    usluga: 'Noć (22–06h), vikend i praznik',
-    opis: 'dodatak na osnovnu cenu',
-    cena: '+25%',
-  },
-  {
     usluga: 'Putarina i mostarina',
     opis: 'naplaćuju se po stvarnom trošku',
     cena: 'posebno',
@@ -47,7 +42,9 @@ const cene = [
 
 const primeri = [
   { relacija: 'Stari Banovci → servis u Novoj Pazovi', cena: 'od 4.000 din' },
-  { relacija: 'Belegiš → Stara Pazova', cena: 'od 4.000 din' },
+  { relacija: 'Batajnica → servis u Zemunu', cena: 'od 5.000 din' },
+  { relacija: 'Zemun → Nova Pazova', cena: 'oko 6.000 din' },
+  { relacija: 'Surčin → Novi Beograd', cena: 'od 6.000 din' },
   { relacija: 'Inđija → Novi Sad', cena: 'oko 10.500 din' },
 ];
 
@@ -86,7 +83,7 @@ const pitanja = [
 
 <Osnovni
   title="Cenovnik šlep usluga – Banovci, Pazova, Beograd | Šlep Stojanović"
-  description="Cene šlepa: lokalno (Banovci, Pazova, Belegiš) od 4.000 din, duže relacije 80 din/km, izvlačenje iz blata od 4.500 din. Tačnu cenu kažemo pre polaska: 063 55 85 81."
+  description="Cene šlepa: kraće relacije od 4.000 din, duže relacije 80 din/km, izvlačenje iz blata od 4.500 din. Tačnu cenu kažemo pre polaska: 063 55 85 81."
   mrvice={mrvice}
   schema={[schemaFirma(), schemaPitanja(pitanja)]}
 >
@@ -131,7 +128,7 @@ const pitanja = [
           }
         </tbody>
       </table>
-      <p class="napomena">Okvirne cene za radni dan danju. Za noć, vikend i praznik dodaje se 25%.</p>
+      <p class="napomena">Okvirne cene za radni dan danju. Noću (22–06h), vikendom i praznikom dodaje se 25%.</p>
 
       <h2>Po dogovoru</h2>
       <ul class="lista-tacke">
