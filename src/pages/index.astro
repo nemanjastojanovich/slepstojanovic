@@ -14,7 +14,7 @@ import { schemaFirma, schemaPitanja } from '../data/schema';
 
 const prednosti = [
   { ikona: 'sat', naslov: '0–24h, svaki dan', tekst: 'Radimo danju i noću, vikendom i praznicima.' },
-  { ikona: 'lokacija', naslov: 'Lokalno iz Banovaca', tekst: 'Polazimo iz Starih Banovaca – blizu Pazove, Batajnice i autoputa.' },
+  { ikona: 'lokacija', naslov: 'Brzo na terenu', tekst: 'Na autoput izlazimo za 5 minuta, a do Pazove, Batajnice i Inđije obično stižemo za 15–20 minuta.' },
   { ikona: 'kamion', naslov: 'Srbija i Evropa', tekst: 'Osim lokalnog šlepa, prevozimo vozila po celoj Srbiji i Evropi.' },
   { ikona: 'viber', naslov: 'Viber i WhatsApp', tekst: 'Pošaljite lokaciju i slike vozila – brže se dogovaramo.' },
 ] as const;
@@ -26,6 +26,14 @@ const koraci = [
 ];
 
 const grupe = ['Srem', 'Beograd', 'Autoput'] as const;
+
+// Prave recenzije sa Google profila (prepisane doslovno).
+const recenzije = [
+  { ime: 'Ivana P.', tekst: 'Jako profesionalni. Za svaku preporuku. Žao mi je što može samo 5 zvezdica. Profesionalno za čistu 10.' },
+  { ime: 'Google korisnik', tekst: 'Ja do sada nisam imao prilike da sretnem ovako korektnu šlep službu. Svaka preporuka sa moje strane.' },
+  { ime: 'Milica P.', tekst: 'Profesionalnost na visokom nivou. Sve preporuke!' },
+  { ime: 'Snežana G.', tekst: 'Profesionalni, brzi, ispoštovan dogovor. Sve preporuke!' },
+];
 ---
 
 <Osnovni
@@ -51,6 +59,7 @@ const grupe = ['Srem', 'Beograd', 'Autoput'] as const;
           Vibera ili WhatsApp-a.
         </p>
         <KontaktDugmad svetla />
+        <a class="hero__ocena" href={firma.mreze.googleMape} rel="noopener" target="_blank">★★★★★ 5,0 na Google-u</a>
       </div>
       <div class="hero__slika">
         <Image src={slike.automobil.src} alt={slike.automobil.alt} widths={[480, 800, 1200]} sizes="(min-width: 860px) 50vw, 100vw" loading="eager" fetchpriority="high" />
@@ -156,14 +165,26 @@ const grupe = ['Srem', 'Beograd', 'Autoput'] as const;
   </section>
 
   <section class="sekcija recenzije">
-    <div class="kontejner recenzije__red">
-      <div>
-        <h2 class="naslov-sekcije">Šta kažu naši klijenti</h2>
-        <p class="podnaslov">
-          Pročitajte utiske klijenata na našem Google profilu. Ako ste već koristili našu uslugu, biće nam drago da
-          ostavite recenziju – tako i drugi vozači lakše nađu pouzdanu šlep službu.
-        </p>
+    <div class="kontejner">
+      <h2 class="naslov-sekcije">Šta kažu naši klijenti</h2>
+      <p class="podnaslov"><strong>★ 5,0 na Google-u</strong> – utisci klijenata sa našeg Google profila.</p>
+      <div class="recenzije__mreza">
+        {
+          recenzije.map((r) => (
+            <figure class="recenzija">
+              <p class="recenzija__zvezdice" aria-label="5 od 5 zvezdica">★★★★★</p>
+              <blockquote>{r.tekst}</blockquote>
+              <figcaption>{r.ime} · Google recenzija</figcaption>
+            </figure>
+          ))
+        }
       </div>
+    </div>
+    <div class="kontejner recenzije__red">
+      <p class="podnaslov">
+        Ako ste već koristili našu uslugu, biće nam drago da ostavite recenziju – tako i drugi vozači lakše nađu
+        pouzdanu šlep službu.
+      </p>
       <div class="dugmad">
         <a class="dugme dugme--obrub" href={firma.mreze.googleMape} rel="noopener" target="_blank">★ Pogledajte recenzije</a>
         <a class="dugme dugme--crveno" href={firma.mreze.googleRecenzija} rel="noopener" target="_blank">Ostavite recenziju</a>
@@ -191,6 +212,46 @@ const grupe = ['Srem', 'Beograd', 'Autoput'] as const;
   }
   .napomena-pretraga {
     margin-bottom: 20px;
+  }
+  .hero__ocena {
+    display: inline-block;
+    margin-top: 16px;
+    color: #ffd76a;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .hero__ocena:hover {
+    text-decoration: underline;
+  }
+  .recenzije__mreza {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    margin: 8px 0 28px;
+  }
+  .recenzija {
+    margin: 0;
+    padding: 20px;
+    background: var(--siva);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .recenzija__zvezdice {
+    margin: 0;
+    color: #e8a400;
+    letter-spacing: 2px;
+  }
+  .recenzija blockquote {
+    margin: 0;
+    font-size: 1.02rem;
+    flex: 1;
+  }
+  .recenzija figcaption {
+    font-size: 0.9rem;
+    color: var(--siva-tekst);
+    font-weight: 600;
   }
   .recenzije__red .podnaslov {
     margin: 0;

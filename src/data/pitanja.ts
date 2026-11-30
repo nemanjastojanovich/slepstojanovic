@@ -11,6 +11,16 @@ export const pitanjaOpsta: Pitanje[] = [
       'Sedište nam je u Starim Banovcima. Radimo u Starim i Novim Banovcima, Batajnici, Zemun Polju, Ugrinovcima, Novoj i Staroj Pazovi, Vojki, Inđiji, Belegišu, Surduku, Slankamenu, Zemunu, Surčinu, Dobanovcima, Novom Beogradu i Beogradu, a vozila prevozimo i po celoj Srbiji i Evropi.',
   },
   {
+    pitanje: 'Za koliko stižete?',
+    odgovor:
+      'Stari Banovci su odmah pored autoputa, pa na autoput izlazimo za oko 5 minuta. Do Novih Banovaca, Nove i Stare Pazove, Batajnice i Inđije obično stižemo za 15–20 minuta, a do Zemuna i Surčina za oko pola sata. Ako smo u tom trenutku na drugoj vožnji, odmah vam kažemo tačno vreme dolaska.',
+  },
+  {
+    pitanje: 'Koliko košta šlep?',
+    odgovor:
+      'Kraće relacije su od 4.000 dinara. Cena zavisi od udaljenosti, mesta preuzimanja i stanja vozila. Tačnu cenu kažemo telefonom pre polaska, bez skrivenih troškova – pogledajte i cenovnik.',
+  },
+  {
     pitanje: 'Kako da vam javim gde se nalazim?',
     odgovor: 'Pozovite nas na 063 55 85 81 ili pošaljite lokaciju preko Vibera ili WhatsApp-a na isti broj.',
   },
