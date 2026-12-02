@@ -65,7 +65,7 @@ export const lokacije: Lokacija[] = [
     slug: 'nova-pazova',
     mesto: 'Nova Pazova',
     uMestu: 'u Novoj Pazovi',
-    dolazak: 'Do Nove Pazove stižemo za 15–20 min',
+    dolazak: 'Do Nove Pazove stižemo za 10–15 min',
     title: 'Šlep služba Nova Pazova 0–24h | Šlep Stojanović',
     description:
       'Šlep služba Nova Pazova – šlepanje automobila, kombija i motora, pomoć na putu 0–24h. Šlep Stojanović iz Banovaca: 063 55 85 81.',
@@ -81,7 +81,7 @@ export const lokacije: Lokacija[] = [
     slug: 'stara-pazova',
     mesto: 'Stara Pazova',
     uMestu: 'u Staroj Pazovi',
-    dolazak: 'Do Stare Pazove stižemo za 15–20 min',
+    dolazak: 'Do Stare Pazove stižemo za 10–15 min',
     title: 'Šlep služba Stara Pazova 0–24h | Šlep Stojanović',
     description:
       'Šlep služba Stara Pazova – šlep i pomoć na putu 0–24h u celoj opštini Stara Pazova. Šlep Stojanović, Stari Banovci: 063 55 85 81.',
