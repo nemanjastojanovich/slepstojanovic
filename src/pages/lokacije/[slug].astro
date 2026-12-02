@@ -9,6 +9,7 @@ import { schemaFirma, schemaUsluga, schemaPitanja } from '../../data/schema';
 import { pitanjaLokacija } from '../../data/pitanjaLokacija';
 import { slike } from '../../data/slike';
 import { Image } from 'astro:assets';
+import { firma } from '../../data/firma';
 
 export function getStaticPaths() {
   return lokacije.map((l) => ({ params: { slug: l.slug }, props: { lokacija: l } }));
@@ -49,7 +50,12 @@ const mrvice = [
     naslov={h1}
     podnaslov={`Šlepanje vozila i pomoć na putu ${lokacija.uMestu} – danju i noću, svakog dana.`}
     mrvice={mrvice}
-  />
+  >
+    <p class="hero-info">
+      <a href={firma.mreze.googleMape} rel="noopener" target="_blank">★★★★★ 5,0 na Google-u</a>
+      {lokacija.dolazak && <span>{lokacija.dolazak}</span>}
+    </p>
+  </HeroMali>
 
   <section class="sekcija">
     <div class="kontejner dve-kolone">
@@ -116,5 +122,26 @@ const mrvice = [
     margin-top: 8px;
     font-size: 0.92rem;
     color: var(--siva-tekst);
+  }
+</style>
+
+<style>
+  .hero-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    margin: 0 0 20px;
+    font-weight: 700;
+    color: #ffd76a;
+  }
+  .hero-info a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .hero-info a:hover {
+    text-decoration: underline;
+  }
+  .hero-info span {
+    color: var(--bela);
   }
 </style>

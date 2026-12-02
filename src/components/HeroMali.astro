@@ -25,6 +25,7 @@ const { naslov, podnaslov, mrvice, dugmad = true, jezik = 'sr' } = Astro.props;
     </nav>
     <h1>{naslov}</h1>
     {podnaslov && <p class="podnaslov">{podnaslov}</p>}
+    <slot />
     {dugmad && <KontaktDugmad svetla jezik={jezik} />}
   </div>
 </section>

@@ -5,6 +5,7 @@ export type Lokacija = {
   slug: string;
   mesto: string; // nominativ: "Stari Banovci"
   uMestu: string; // lokativ: "u Starim Banovcima"
+  dolazak?: string; // vreme dolaska, prikazuje se u vrhu stranice
   title: string;
   description: string;
   tekst: string[];
@@ -18,6 +19,7 @@ export const lokacije: Lokacija[] = [
     slug: 'stari-banovci',
     mesto: 'Stari Banovci',
     uMestu: 'u Starim Banovcima',
+    dolazak: 'U Starim Banovcima smo za 5–10 min',
     title: 'Šlep služba Stari Banovci 0–24h | Šlep Stojanović',
     description:
       'Šlep služba i pomoć na putu u Starim Banovcima, 0–24h. Lokalna šlep služba sa sedištem u Banovcima. Pozovite 063 55 85 81.',
@@ -33,6 +35,7 @@ export const lokacije: Lokacija[] = [
     slug: 'novi-banovci',
     mesto: 'Novi Banovci',
     uMestu: 'u Novim Banovcima',
+    dolazak: 'Do Novih Banovaca stižemo za 5–10 min',
     title: 'Šlep služba Novi Banovci 0–24h | Šlep Stojanović',
     description:
       'Šlep služba u Novim Banovcima – šlepanje vozila i pomoć na putu 0–24h. Komšijska šlep služba iz Starih Banovaca: 063 55 85 81.',
@@ -47,6 +50,7 @@ export const lokacije: Lokacija[] = [
     slug: 'batajnica',
     mesto: 'Batajnica',
     uMestu: 'u Batajnici',
+    dolazak: 'Do Batajnice stižemo za 15–20 min',
     title: 'Šlep služba Batajnica 0–24h | Šlep Stojanović',
     description:
       'Šlep služba Batajnica – šlepanje vozila i pomoć na putu 0–24h, i na autoputu Beograd–Novi Sad. Pozovite Šlep Stojanović: 063 55 85 81.',
@@ -61,6 +65,7 @@ export const lokacije: Lokacija[] = [
     slug: 'nova-pazova',
     mesto: 'Nova Pazova',
     uMestu: 'u Novoj Pazovi',
+    dolazak: 'Do Nove Pazove stižemo za 15–20 min',
     title: 'Šlep služba Nova Pazova 0–24h | Šlep Stojanović',
     description:
       'Šlep služba Nova Pazova – šlepanje automobila, kombija i motora, pomoć na putu 0–24h. Šlep Stojanović iz Banovaca: 063 55 85 81.',
@@ -76,6 +81,7 @@ export const lokacije: Lokacija[] = [
     slug: 'stara-pazova',
     mesto: 'Stara Pazova',
     uMestu: 'u Staroj Pazovi',
+    dolazak: 'Do Stare Pazove stižemo za 15–20 min',
     title: 'Šlep služba Stara Pazova 0–24h | Šlep Stojanović',
     description:
       'Šlep služba Stara Pazova – šlep i pomoć na putu 0–24h u celoj opštini Stara Pazova. Šlep Stojanović, Stari Banovci: 063 55 85 81.',
@@ -91,6 +97,7 @@ export const lokacije: Lokacija[] = [
     slug: 'indjija',
     mesto: 'Inđija',
     uMestu: 'u Inđiji',
+    dolazak: 'Do Inđije stižemo za 15–20 min',
     title: 'Šlep služba Inđija 0–24h | Šlep Stojanović',
     description:
       'Šlep služba Inđija – šlepanje vozila i pomoć na putu 0–24h, Inđija i autoput prema Novom Sadu. Šlep Stojanović: 063 55 85 81.',
@@ -107,6 +114,7 @@ export const lokacije: Lokacija[] = [
     slug: 'belegis-surduk-slankamen',
     mesto: 'Belegiš, Surduk i Slankamen',
     uMestu: 'u Belegišu, Surduku i Slankamenu',
+    dolazak: 'Do Belegiša stižemo za 10 min, do Surduka i Slankamena za 15 min',
     title: 'Šlep služba Belegiš, Surduk, Slankamen 0–24h | Šlep Stojanović',
     description:
       'Šlep služba za Belegiš, Surduk, Stari i Novi Slankamen – šlepanje i pomoć na putu 0–24h. Šlep Stojanović iz Starih Banovaca: 063 55 85 81.',
@@ -121,6 +129,7 @@ export const lokacije: Lokacija[] = [
     slug: 'zemun',
     mesto: 'Zemun',
     uMestu: 'u Zemunu',
+    dolazak: 'Do Zemuna stižemo za 20–30 min',
     title: 'Šlep služba Zemun 0–24h | Šlep Stojanović',
     description:
       'Šlep služba Zemun – šlepanje vozila i pomoć na putu 0–24h u Zemunu, Zemun Polju i okolini. Šlep Stojanović: 063 55 85 81.',
@@ -136,6 +145,7 @@ export const lokacije: Lokacija[] = [
     slug: 'novi-beograd',
     mesto: 'Novi Beograd',
     uMestu: 'na Novom Beogradu',
+    dolazak: 'Do Novog Beograda stižemo za 20–30 min',
     title: 'Šlep služba Novi Beograd 0–24h | Šlep Stojanović',
     description:
       'Šlep služba Novi Beograd – šlepanje automobila i pomoć na putu 0–24h. Šlep Stojanović: 063 55 85 81 (Viber, WhatsApp).',
@@ -166,6 +176,7 @@ export const lokacije: Lokacija[] = [
     slug: 'zemun-polje',
     mesto: 'Zemun Polje',
     uMestu: 'u Zemun Polju',
+    dolazak: 'Do Zemun Polja stižemo za oko 20 min',
     title: 'Šlep služba Zemun Polje 0–24h | Šlep Stojanović',
     description:
       'Šlep služba Zemun Polje – šlepanje vozila i pomoć na putu 0–24h, Zemun Polje, Altina i Kamendin. Šlep Stojanović: 063 55 85 81.',
@@ -181,6 +192,7 @@ export const lokacije: Lokacija[] = [
     slug: 'ugrinovci',
     mesto: 'Ugrinovci',
     uMestu: 'u Ugrinovcima',
+    dolazak: 'Do Ugrinovaca stižemo za oko 20 min',
     title: 'Šlep služba Ugrinovci 0–24h | Šlep Stojanović',
     description:
       'Šlep služba Ugrinovci – šlepanje vozila i pomoć na putu 0–24h u Ugrinovcima, Grmovcu i Busijama. Šlep Stojanović: 063 55 85 81.',
@@ -196,6 +208,7 @@ export const lokacije: Lokacija[] = [
     slug: 'surcin',
     mesto: 'Surčin',
     uMestu: 'u Surčinu',
+    dolazak: 'Do Surčina stižemo za oko pola sata',
     title: 'Šlep služba Surčin 0–24h | Šlep Stojanović',
     description:
       'Šlep služba Surčin – šlepanje vozila i pomoć na putu 0–24h u opštini Surčin i kod aerodroma Nikola Tesla. Šlep Stojanović: 063 55 85 81.',
@@ -210,6 +223,7 @@ export const lokacije: Lokacija[] = [
     slug: 'dobanovci',
     mesto: 'Dobanovci',
     uMestu: 'u Dobanovcima',
+    dolazak: 'Do Dobanovaca stižemo za 20–30 min',
     title: 'Šlep služba Dobanovci 0–24h | Šlep Stojanović',
     description:
       'Šlep služba Dobanovci – šlepanje vozila i pomoć na putu 0–24h, Dobanovci, industrijska zona i petlja. Šlep Stojanović: 063 55 85 81.',
@@ -224,6 +238,7 @@ export const lokacije: Lokacija[] = [
     slug: 'vojka',
     mesto: 'Vojka',
     uMestu: 'u Vojki',
+    dolazak: 'Do Vojke stižemo za 15–20 min',
     title: 'Šlep služba Vojka 0–24h | Šlep Stojanović',
     description:
       'Šlep služba Vojka – šlepanje vozila i pomoć na putu 0–24h u Vojki i okolini. Šlep Stojanović iz opštine Stara Pazova: 063 55 85 81.',
@@ -238,6 +253,7 @@ export const lokacije: Lokacija[] = [
     slug: 'pecinci-simanovci',
     mesto: 'Pećinci i Šimanovci',
     uMestu: 'u Pećincima i Šimanovcima',
+    dolazak: 'Do Šimanovaca stižemo za 20–30 min',
     title: 'Šlep služba Pećinci i Šimanovci 0–24h | Šlep Stojanović',
     description:
       'Šlep služba Pećinci i Šimanovci – šlepanje vozila i pomoć na putu 0–24h, i na autoputu Beograd–Zagreb (E70). Pozovite 063 55 85 81.',
@@ -252,6 +268,7 @@ export const lokacije: Lokacija[] = [
     slug: 'autoput-beograd-novi-sad',
     mesto: 'Autoput Beograd–Novi Sad i Beograd–Zagreb',
     uMestu: 'na autoputu Beograd–Novi Sad i Beograd–Zagreb',
+    dolazak: 'Na autoput izlazimo za 5 min',
     title: 'Šlep služba na autoputu BG–Novi Sad i BG–Zagreb 0–24h | Šlep Stojanović',
     description:
       'Kvar na autoputu? Šlep i pomoć na putu 0–24h na autoputu Beograd–Novi Sad i Beograd–Zagreb (E70), do Novog Sada, Rume i dalje. Pozovite 063 55 85 81.',
