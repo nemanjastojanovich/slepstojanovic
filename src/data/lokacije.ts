@@ -59,6 +59,7 @@ export const lokacije: Lokacija[] = [
       'Pomažemo i na delu autoputa Beograd–Novi Sad kod Batajnice, gde se kvarovi često dešavaju u gustom saobraćaju.',
     ],
     okolina: ['Zemun', 'Novi Banovci', 'Stari Banovci', 'Nova Pazova'],
+    slike: ['batajnicaMehanicar'],
     grupa: 'Beograd',
   },
   {

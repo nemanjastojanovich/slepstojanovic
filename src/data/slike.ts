@@ -21,6 +21,7 @@ import posejdon from '../assets/slike/slep-stojanovic-stari-banovci-posejdon.jpg
 import kombiIkarbus from '../assets/slike/slep-stojanovic-zemun-ikarbus-kombi.jpg';
 import novaPazovaIstovar from '../assets/slike/slep-stojanovic-nova-pazova-istovar.jpg';
 import plaviHorizonti from '../assets/slike/slep-stojanovic-zemun-polje-plavi-horizonti.jpg';
+import batajnicaMehanicar from '../assets/slike/slep-stojanovic-batajnica-mehanicar-stari-banovci.jpg';
 import logo from '../assets/slike/logo-slep-stojanovic.jpg';
 
 type Slika = { src: ImageMetadata; alt: string; opis?: string };
@@ -116,6 +117,11 @@ export const slike = {
     alt: 'Istovar automobila ispred kuće vlasnika u Novoj Pazovi – Šlep Stojanović',
     opis: 'Nova Pazova: istovar automobila dovezenog sa parkinga Metroa u Zemunu.',
   },
+  batajnicaMehanicar: {
+    src: batajnicaMehanicar,
+    alt: 'Šlepanje automobila u kvaru iz Batajnice do auto-mehaničara u Starim Banovcima – Šlep Stojanović',
+    opis: 'Batajnica → auto-mehaničar u Starim Banovcima: automobil u kvaru.',
+  },
   plaviHorizonti: {
     src: plaviHorizonti,
     alt: 'Noćno šlepanje automobila u kvaru iz naselja Plavi horizonti u Zemun Polju – Šlep Stojanović',
@@ -128,6 +134,7 @@ export type SlikaKljuc = keyof typeof slike;
 export const logoSlika = logo;
 
 export const galerija: Slika[] = [
+  slike.batajnicaMehanicar,
   slike.noviPazarIstovar,
   slike.madjarska,
   slike.kanal,
