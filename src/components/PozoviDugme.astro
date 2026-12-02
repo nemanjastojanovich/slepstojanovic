@@ -8,7 +8,7 @@ const { jezik = 'sr' } = Astro.props as { jezik?: 'sr' | 'en' };
 
 <div class="poziv-traka" role="region" aria-label={jezik === 'en' ? 'Quick contact' : 'Brzi kontakt'}>
   <a class="poziv-traka__pozovi" href={firma.telefonLink}>
-    <Ikonica ime="telefon" /> {jezik === 'en' ? 'Call now' : <><span class="poziv-traka__rec">Pozovi</span>{firma.telefon}</>}
+    <Ikonica ime="telefon" /> {jezik === 'en' ? 'Call now' : <span><span class="poziv-traka__rec">Pozovi </span>{firma.telefon}</span>}
   </a>
   <a class="poziv-traka__ikona viber" href={firma.viberLink} aria-label="Viber">
     <Ikonica ime="viber" />

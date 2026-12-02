@@ -46,6 +46,10 @@ const recenzije = [
       <div class="hero__tekst">
         <p class="hero__nadnaslov">Šlep Stojanović · Banovci · Pazova · Zemun · Autoput</p>
         <h1>Šlep služba i pomoć na putu <span>0–24h</span></h1>
+        <p class="hero__info">
+          <a href={firma.mreze.googleMape} rel="noopener" target="_blank">★★★★★ 5,0 na Google-u</a>
+          <span>Do Pazove 10–15 min, do Batajnice i Inđije 15–20 min</span>
+        </p>
         <div class="autoput-traka">
           <p>
             <strong>🚨 Stali ste na autoputu?</strong> Beograd–Novi Sad ili Beograd–Zagreb – pozovite
@@ -54,12 +58,10 @@ const recenzije = [
           <a class="autoput-traka__vise" href="/lokacije/autoput-beograd-novi-sad">Više o šlepu na autoputu →</a>
         </div>
         <p class="hero__opis">
-          Šlepanje automobila, kombija i motora posle kvara ili udesa, pomoć na putu i autoputu, prevoz traktora,
-          poljoprivrednih mašina i mehanizacije, i prevoz vozila po Srbiji i iz Evrope. Pozovite ili pošaljite lokaciju preko
-          Vibera ili WhatsApp-a.
+          Šlepanje automobila, kombija i motora posle kvara ili udesa, prevoz traktora i mehanizacije i prevoz vozila po
+          Srbiji i iz Evrope.
         </p>
         <KontaktDugmad svetla />
-        <a class="hero__ocena" href={firma.mreze.googleMape} rel="noopener" target="_blank">★★★★★ 5,0 na Google-u</a>
       </div>
       <div class="hero__slika">
         <Image src={slike.automobil.src} alt={slike.automobil.alt} widths={[480, 800, 1200]} sizes="(min-width: 860px) 50vw, 100vw" loading="eager" fetchpriority="high" />
@@ -213,14 +215,19 @@ const recenzije = [
   .napomena-pretraga {
     margin-bottom: 20px;
   }
-  .hero__ocena {
-    display: inline-block;
-    margin-top: 16px;
-    color: #ffd76a;
+  .hero__info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    margin: 0 0 18px;
     font-weight: 700;
+    color: var(--bela);
+  }
+  .hero__info a {
+    color: #ffd76a;
     text-decoration: none;
   }
-  .hero__ocena:hover {
+  .hero__info a:hover {
     text-decoration: underline;
   }
   .recenzije__mreza {
