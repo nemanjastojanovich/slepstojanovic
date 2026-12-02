@@ -44,6 +44,7 @@ export const lokacije: Lokacija[] = [
       'Prevozimo vozila do servisa u Banovcima, Pazovi, Batajnici ili Zemunu, ili do adrese koju vi odredite.',
     ],
     okolina: ['Stari Banovci', 'Nova Pazova', 'Batajnica'],
+    slike: ['noviBanovciKablar'],
     grupa: 'Srem',
   },
   {
