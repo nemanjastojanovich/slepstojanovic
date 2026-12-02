@@ -95,7 +95,7 @@ export const lokacije: Lokacija[] = [
     description:
       'Šlep služba Inđija – šlepanje vozila i pomoć na putu 0–24h, Inđija i autoput prema Novom Sadu. Šlep Stojanović: 063 55 85 81.',
     tekst: [
-      'Inđija je na istom autoputu kao i Pazova, pa do vas stižemo direktno autoputem. Radimo u Inđiji i okolnim selima.',
+      'Inđija je na istom autoputu kao i Stari Banovci, pa do vas stižemo direktno autoputem – obično za 15–20 minuta. Radimo u Inđiji i okolnim selima.',
       'Ako vam vozilo stane na autoputu kod Inđije, pozovite nas – prevešćemo ga do servisa u Inđiji, Pazovi, Beogradu ili Novom Sadu.',
       'Dolazimo i u sela opštine Inđija – Bešku, Maradik, Krčedin, Ljukovo, Novi Karlovci, Čortanovce, Jarkovce i Slankamenačke Vinograde.',
     ],
