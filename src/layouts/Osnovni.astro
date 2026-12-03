@@ -55,6 +55,23 @@ const sveSheme = mrvice && mrvice.length > 1 ? [...schema, schemaMrvice(mrvice)]
       <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={firma.umamiId} data-domains="slepstojanovic.rs,www.slepstojanovic.rs"></script>
     )}
     <script define:vars={{ konverzija: firma.googleKonverzija }}>
+      // Izvor posete: pamti se na prvoj stranici i šalje uz svaki klik na Pozovi / Viber / WhatsApp.
+      var izvor = 'Nepoznato';
+      try {
+        var q = location.search;
+        var sacuvan = sessionStorage.getItem('izvor');
+        if (/[?&](gclid|gbraid|wbraid)=/.test(q)) izvor = 'Google oglas';
+        else if (/[?&]utm_source=gbp/.test(q)) izvor = 'Google mapa';
+        else if (sacuvan) izvor = sacuvan;
+        else {
+          var r = document.referrer;
+          izvor = !r || r.indexOf(location.hostname) !== -1 ? 'Direktno'
+            : /google\./.test(r) ? 'Google pretraga'
+            : /facebook|instagram|fb\./.test(r) ? 'Facebook/Instagram'
+            : 'Drugi sajt';
+        }
+        sessionStorage.setItem('izvor', izvor);
+      } catch (err) {}
       // Klikovi na Pozovi / Viber / WhatsApp: broji Umami, a Google Ads dobija konverziju "Contact".
       document.addEventListener('click', function (e) {
         var a = e.target.closest && e.target.closest('a[href]');
@@ -62,9 +79,9 @@ const sveSheme = mrvice && mrvice.length > 1 ? [...schema, schemaMrvice(mrvice)]
         var h = a.getAttribute('href');
         var ime = h.indexOf('tel:') === 0 ? 'Poziv' : h.indexOf('viber:') === 0 ? 'Viber' : h.indexOf('wa.me') !== -1 ? 'WhatsApp' : null;
         if (!ime) return;
-        if (window.umami) window.umami.track(ime, { stranica: location.pathname });
+        if (window.umami) window.umami.track(ime, { stranica: location.pathname, izvor: izvor });
         if (window.gtag && konverzija) window.gtag('event', 'conversion', { send_to: konverzija });
-        if (window.dataLayer) window.dataLayer.push({ event: 'kontakt_klik', kanal: ime, stranica: location.pathname });
+        if (window.dataLayer) window.dataLayer.push({ event: 'kontakt_klik', kanal: ime, stranica: location.pathname, izvor: izvor });
       });
     </script>
   </head>
