@@ -110,7 +110,7 @@ export const lokacije: Lokacija[] = [
     ],
     okolina: ['Stara Pazova', 'Nova Pazova', 'Stari Banovci', 'Slankamen'],
     grupa: 'Srem',
-    slike: ['kanal'],
+    slike: ['indjijaMehanicar', 'kanal'],
   },
   {
     slug: 'belegis-surduk-slankamen',

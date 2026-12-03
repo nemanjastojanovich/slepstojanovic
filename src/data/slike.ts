@@ -23,6 +23,8 @@ import novaPazovaIstovar from '../assets/slike/slep-stojanovic-nova-pazova-istov
 import plaviHorizonti from '../assets/slike/slep-stojanovic-zemun-polje-plavi-horizonti.jpg';
 import batajnicaMehanicar from '../assets/slike/slep-stojanovic-batajnica-mehanicar-stari-banovci.jpg';
 import noviBanovciKablar from '../assets/slike/slep-stojanovic-novi-banovci-kablar-mehanicar.jpg';
+import kolicaUtovar from '../assets/slike/slep-stojanovic-utovar-hidraulicna-kolica-indjija.jpg';
+import indjijaMehanicar from '../assets/slike/slep-stojanovic-indjija-kvar-mehanicar.jpg';
 import logo from '../assets/slike/logo-slep-stojanovic.jpg';
 
 type Slika = { src: ImageMetadata; alt: string; opis?: string };
@@ -128,6 +130,16 @@ export const slike = {
     alt: 'Šlepanje automobila iz Novih Banovaca, sa Kablara kod crkve, do auto-mehaničara u Starim Banovcima – Šlep Stojanović',
     opis: 'Novi Banovci, na Kablaru (kod crkve) → auto-mehaničar u Starim Banovcima.',
   },
+  kolicaUtovar: {
+    src: kolicaUtovar,
+    alt: 'Utovar automobila sa oštećenim točkom na šlep pomoću hidrauličnih kolica, okolina Inđije – Šlep Stojanović',
+    opis: 'Utovar vozila sa oštećenim točkom pomoću hidrauličnih kolica, okolina Inđije.',
+  },
+  indjijaMehanicar: {
+    src: indjijaMehanicar,
+    alt: 'Šlepanje automobila u kvaru u Inđiji do auto-mehaničara – Šlep Stojanović',
+    opis: 'Inđija: automobil u kvaru odvezen do mehaničara.',
+  },
   plaviHorizonti: {
     src: plaviHorizonti,
     alt: 'Noćno šlepanje automobila u kvaru iz naselja Plavi horizonti u Zemun Polju – Šlep Stojanović',
@@ -140,8 +152,10 @@ export type SlikaKljuc = keyof typeof slike;
 export const logoSlika = logo;
 
 export const galerija: Slika[] = [
+  slike.kolicaUtovar,
   slike.batajnicaMehanicar,
   slike.noviBanovciKablar,
+  slike.indjijaMehanicar,
   slike.noviPazarIstovar,
   slike.madjarska,
   slike.kanal,
