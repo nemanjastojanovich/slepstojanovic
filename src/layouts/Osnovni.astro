@@ -51,6 +51,22 @@ const sveSheme = mrvice && mrvice.length > 1 ? [...schema, schemaMrvice(mrvice)]
         </>
       )
     }
+    <script is:inline>
+      // Prekidač za sopstvene uređaje: ?umami=off isključuje praćenje, ?umami=on ga vraća.
+      try {
+        var umamiPrekidac = new URLSearchParams(location.search).get('umami');
+        if (umamiPrekidac === 'off') localStorage.setItem('umami.disabled', '1');
+        if (umamiPrekidac === 'on') localStorage.removeItem('umami.disabled');
+        if (umamiPrekidac === 'off' || umamiPrekidac === 'on') {
+          document.addEventListener('DOMContentLoaded', function () {
+            var d = document.createElement('div');
+            d.textContent = umamiPrekidac === 'off' ? 'Umami je isključen na ovom uređaju.' : 'Umami je ponovo uključen na ovom uređaju.';
+            d.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:999;padding:12px;text-align:center;font-weight:700;background:#ffd76a;color:#111';
+            document.body.appendChild(d);
+          });
+        }
+      } catch (err) {}
+    </script>
     {firma.umamiId && (
       <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={firma.umamiId} data-domains="slepstojanovic.rs,www.slepstojanovic.rs"></script>
     )}
