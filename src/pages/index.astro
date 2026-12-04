@@ -29,6 +29,12 @@ const grupe = ['Srem', 'Beograd', 'Autoput'] as const;
 
 // Prave recenzije sa Google profila (prepisane doslovno).
 const recenzije = [
+  {
+    ime: 'Nenad N.',
+    tekst:
+      'Gospodin Stojanović je izuzetno ljubazan i ažuran čovek. Veoma brzo je realizovao intervenciju sa više nego korektnom cenom. Iskreno preporučujem saradnju sa gospodinom Stojanovićem jer sam siguran da se nećete pokajati. Situacija kada stanete na putu nije prijatna ali pristup gdina Stojanovića je bio takav da je na kraju šlepanje bilo pozitivno iskustvo. Zaista svaka preporuka!',
+    istaknuta: true,
+  },
   { ime: 'Ivana P.', tekst: 'Jako profesionalni. Za svaku preporuku. Žao mi je što može samo 5 zvezdica. Profesionalno za čistu 10.' },
   { ime: 'Google korisnik', tekst: 'Ja do sada nisam imao prilike da sretnem ovako korektnu šlep službu. Svaka preporuka sa moje strane.' },
   { ime: 'Milica P.', tekst: 'Profesionalnost na visokom nivou. Sve preporuke!' },
@@ -173,7 +179,7 @@ const recenzije = [
       <div class="recenzije__mreza">
         {
           recenzije.map((r) => (
-            <figure class="recenzija">
+            <figure class:list={['recenzija', { 'recenzija--istaknuta': r.istaknuta }]}>
               <p class="recenzija__zvezdice" aria-label="5 od 5 zvezdica">★★★★★</p>
               <blockquote>{r.tekst}</blockquote>
               <figcaption>{r.ime} · Google recenzija</figcaption>
@@ -235,6 +241,9 @@ const recenzije = [
     gap: 16px;
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
     margin: 8px 0 28px;
+  }
+  .recenzija--istaknuta {
+    grid-column: 1 / -1;
   }
   .recenzija {
     margin: 0;
