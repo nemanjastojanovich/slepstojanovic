@@ -29,7 +29,7 @@ export const lokacije: Lokacija[] = [
     ],
     okolina: ['Novi Banovci', 'Nova Pazova', 'Belegiš', 'Batajnica'],
     grupa: 'Srem',
-    slike: ['posejdon'],
+    slike: ['stariBanovciMehanicar', 'posejdon'],
   },
   {
     slug: 'novi-banovci',
