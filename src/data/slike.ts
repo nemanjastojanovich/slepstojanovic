@@ -26,6 +26,7 @@ import noviBanovciKablar from '../assets/slike/slep-stojanovic-novi-banovci-kabl
 import kolicaUtovar from '../assets/slike/slep-stojanovic-utovar-hidraulicna-kolica-indjija.jpg';
 import indjijaMehanicar from '../assets/slike/slep-stojanovic-indjija-kvar-mehanicar.jpg';
 import noviBanovciKanal from '../assets/slike/slep-stojanovic-novi-banovci-izvlacenje-kombija-kanal.jpg';
+import autoputIndjija from '../assets/slike/slep-stojanovic-autoput-indjija-zemun-polje.jpg';
 import logo from '../assets/slike/logo-slep-stojanovic.jpg';
 
 type Slika = { src: ImageMetadata; alt: string; opis?: string };
@@ -141,6 +142,11 @@ export const slike = {
     alt: 'Šlepanje automobila u kvaru u Inđiji do auto-mehaničara – Šlep Stojanović',
     opis: 'Inđija: automobil u kvaru odvezen do mehaničara.',
   },
+  autoputIndjija: {
+    src: autoputIndjija,
+    alt: 'Šlepanje automobila sa autoputa Beograd–Novi Sad kod Inđije do Zemun Polja – Šlep Stojanović',
+    opis: 'Autoput Beograd–Novi Sad kod Inđije → Zemun Polje.',
+  },
   noviBanovciKanal: {
     src: noviBanovciKanal,
     alt: 'Izvlačenje kombija iz kanala u Novim Banovcima – Šlep Stojanović',
@@ -158,6 +164,7 @@ export type SlikaKljuc = keyof typeof slike;
 export const logoSlika = logo;
 
 export const galerija: Slika[] = [
+  slike.autoputIndjija,
   slike.noviBanovciKanal,
   slike.kolicaUtovar,
   slike.batajnicaMehanicar,

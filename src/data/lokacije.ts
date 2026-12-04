@@ -282,7 +282,7 @@ export const lokacije: Lokacija[] = [
     ],
     okolina: ['Batajnica', 'Nova Pazova', 'Inđija', 'Dobanovci', 'Pećinci i Šimanovci'],
     grupa: 'Autoput',
-    slike: ['pazovaUtovar', 'madjarska'],
+    slike: ['autoputIndjija', 'pazovaUtovar', 'madjarska'],
   },
 ];
 
