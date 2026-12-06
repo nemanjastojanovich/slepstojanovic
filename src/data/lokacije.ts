@@ -102,11 +102,11 @@ export const lokacije: Lokacija[] = [
     dolazak: 'Do Inđije stižemo za 15–20 min',
     title: 'Šlep služba Inđija 0–24h | Šlep Stojanović',
     description:
-      'Šlep služba Inđija – šlepanje vozila i pomoć na putu 0–24h, Inđija i autoput prema Novom Sadu. Šlep Stojanović: 063 55 85 81.',
+      'Šlep služba Inđija – šlepanje vozila i pomoć na putu 0–24h: Inđija, Beška i autoput prema Novom Sadu. Šlep Stojanović: 063 55 85 81.',
     tekst: [
       'Inđija je na istom autoputu kao i Stari Banovci, pa do vas stižemo direktno autoputem – obično za 15–20 minuta. Radimo u Inđiji i okolnim selima.',
       'Ako vam vozilo stane na autoputu kod Inđije, pozovite nas – prevešćemo ga do servisa u Inđiji, Pazovi, Beogradu ili Novom Sadu.',
-      'Dolazimo i u sela opštine Inđija – Bešku, Maradik, Krčedin, Ljukovo, Novi Karlovci, Čortanovce, Jarkovce i Slankamenačke Vinograde.',
+      'Pored same Inđije, brzo izlazimo na teren i u okolnim mestima – Beška (uključujući autoput i most kod Beške), Krčedin i Novi Karlovci. Dolazimo i u Maradik, Ljukovo, Čortanovce, Jarkovce i Slankamenačke Vinograde.',
     ],
     okolina: ['Stara Pazova', 'Nova Pazova', 'Stari Banovci', 'Slankamen'],
     grupa: 'Srem',
