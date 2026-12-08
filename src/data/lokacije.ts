@@ -219,6 +219,7 @@ export const lokacije: Lokacija[] = [
       'Vozilo iz Surčina prevozimo do servisa na Novom Beogradu, u Zemunu ili Sremu, a po dogovoru i dalje po Srbiji.',
     ],
     okolina: ['Dobanovci', 'Pećinci i Šimanovci', 'Novi Beograd', 'Zemun', 'Ugrinovci'],
+    slike: ['surcinBatajnica'],
     grupa: 'Beograd',
   },
   {

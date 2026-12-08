@@ -29,6 +29,7 @@ import noviBanovciKanal from '../assets/slike/slep-stojanovic-novi-banovci-izvla
 import autoputIndjija from '../assets/slike/slep-stojanovic-autoput-indjija-zemun-polje.jpg';
 import stariBanovciMehanicar from '../assets/slike/slep-stojanovic-stari-banovci-mehanicar-novi-banovci.jpg';
 import noviBanovciMerdare from '../assets/slike/slep-stojanovic-novi-banovci-merdare.jpg';
+import surcinBatajnica from '../assets/slike/slep-stojanovic-surcin-batajnica-ledena-kisa.jpg';
 import logo from '../assets/slike/logo-slep-stojanovic.jpg';
 
 type Slika = { src: ImageMetadata; alt: string; opis?: string };
@@ -144,6 +145,11 @@ export const slike = {
     alt: 'Šlepanje automobila u kvaru u Inđiji do auto-mehaničara – Šlep Stojanović',
     opis: 'Inđija: automobil u kvaru odvezen do mehaničara.',
   },
+  surcinBatajnica: {
+    src: surcinBatajnica,
+    alt: 'Šlepanje automobila iz Surčina do majstora u Batajnici – Šlep Stojanović',
+    opis: 'Surčin → majstor u Batajnici, noć sa ledenom kišom.',
+  },
   noviBanovciMerdare: {
     src: noviBanovciMerdare,
     alt: 'Prevoz vozila iz Novih Banovaca do Merdara na šlep vozilu – Šlep Stojanović',
@@ -176,6 +182,7 @@ export type SlikaKljuc = keyof typeof slike;
 export const logoSlika = logo;
 
 export const galerija: Slika[] = [
+  slike.surcinBatajnica,
   slike.noviBanovciMerdare,
   slike.stariBanovciMehanicar,
   slike.autoputIndjija,
