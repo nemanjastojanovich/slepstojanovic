@@ -172,7 +172,7 @@ export const lokacije: Lokacija[] = [
     ],
     okolina: ['Zemun', 'Novi Beograd', 'Batajnica'],
     grupa: 'Beograd',
-    slike: ['nbgUtovar'],
+    slike: ['noviBanovciZvezdara', 'nbgUtovar'],
   },
   {
     slug: 'zemun-polje',
