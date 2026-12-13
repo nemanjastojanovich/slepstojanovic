@@ -73,6 +73,7 @@ const sveSheme = mrvice && mrvice.length > 1 ? [...schema, schemaMrvice(mrvice)]
     <script define:vars={{ konverzija: firma.googleKonverzija }}>
       // Izvor posete: pamti se na prvoj stranici i šalje uz svaki klik na Pozovi / Viber / WhatsApp.
       var izvor = 'Nepoznato';
+      var rec = '';
       try {
         var q = location.search;
         var sacuvan = sessionStorage.getItem('izvor');
@@ -87,6 +88,10 @@ const sveSheme = mrvice && mrvice.length > 1 ? [...schema, schemaMrvice(mrvice)]
             : 'Drugi sajt';
         }
         sessionStorage.setItem('izvor', izvor);
+        // Ključna reč iz Google oglasa (Ads: Final URL suffix utm_term={keyword}) – pamti se za celu posetu.
+        var kr = new URLSearchParams(q).get('utm_term');
+        if (kr) sessionStorage.setItem('rec', kr.slice(0, 80));
+        rec = sessionStorage.getItem('rec') || '';
       } catch (err) {}
       // Klikovi na Pozovi / Viber / WhatsApp: broji Umami, a Google Ads dobija konverziju "Contact".
       document.addEventListener('click', function (e) {
@@ -95,9 +100,11 @@ const sveSheme = mrvice && mrvice.length > 1 ? [...schema, schemaMrvice(mrvice)]
         var h = a.getAttribute('href');
         var ime = h.indexOf('tel:') === 0 ? 'Poziv' : h.indexOf('viber:') === 0 ? 'Viber' : h.indexOf('wa.me') !== -1 ? 'WhatsApp' : null;
         if (!ime) return;
-        if (window.umami) window.umami.track(ime, { stranica: location.pathname, izvor: izvor });
+        var podaci = { stranica: location.pathname, izvor: izvor };
+        if (rec) podaci.rec = rec;
+        if (window.umami) window.umami.track(ime, podaci);
         if (window.gtag && konverzija) window.gtag('event', 'conversion', { send_to: konverzija });
-        if (window.dataLayer) window.dataLayer.push({ event: 'kontakt_klik', kanal: ime, stranica: location.pathname, izvor: izvor });
+        if (window.dataLayer) window.dataLayer.push({ event: 'kontakt_klik', kanal: ime, stranica: location.pathname, izvor: izvor, rec: rec });
       });
     </script>
   </head>
