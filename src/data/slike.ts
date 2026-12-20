@@ -33,6 +33,8 @@ import surcinBatajnica from '../assets/slike/slep-stojanovic-surcin-batajnica-le
 import autoputIndjijaGuma from '../assets/slike/slep-stojanovic-autoput-naplatna-indjija-guma.jpg';
 import noviBanovciZvezdara from '../assets/slike/slep-stojanovic-novi-banovci-zvezdara-prevoz-vozila.jpg';
 import autoputAltina from '../assets/slike/slep-stojanovic-autoput-novi-banovci-altina.jpg';
+import staraPazovaElektricar from '../assets/slike/slep-stojanovic-stara-pazova-autoelektricar.jpg';
+import stariBanovciUtovarPazova from '../assets/slike/slep-stojanovic-stari-banovci-utovar-stara-pazova.jpg';
 import logo from '../assets/slike/logo-slep-stojanovic.jpg';
 
 type Slika = { src: ImageMetadata; alt: string; opis?: string };
@@ -148,6 +150,16 @@ export const slike = {
     alt: 'Šlepanje automobila u kvaru u Inđiji do auto-mehaničara – Šlep Stojanović',
     opis: 'Inđija: automobil u kvaru odvezen do mehaničara.',
   },
+  staraPazovaElektricar: {
+    src: staraPazovaElektricar,
+    alt: 'Istovar automobila sa šlep vozila kod auto-električara u Staroj Pazovi – Šlep Stojanović',
+    opis: 'Stari Banovci → auto-električar u Staroj Pazovi.',
+  },
+  stariBanovciUtovarPazova: {
+    src: stariBanovciUtovarPazova,
+    alt: 'Utovar automobila na šlep vozilo u Starim Banovcima za prevoz do majstora u Staroj Pazovi – Šlep Stojanović',
+    opis: 'Utovar u Starim Banovcima, prevoz do majstora u Staroj Pazovi.',
+  },
   autoputAltina: {
     src: autoputAltina,
     alt: 'Šlepanje automobila sa autoputa Beograd–Novi Sad kod Novih Banovaca do auto-mehaničara u Altini – Šlep Stojanović',
@@ -200,6 +212,8 @@ export type SlikaKljuc = keyof typeof slike;
 export const logoSlika = logo;
 
 export const galerija: Slika[] = [
+  slike.stariBanovciUtovarPazova,
+  slike.staraPazovaElektricar,
   slike.autoputAltina,
   slike.noviBanovciZvezdara,
   slike.autoputIndjijaGuma,
