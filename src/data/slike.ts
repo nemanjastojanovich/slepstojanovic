@@ -36,6 +36,7 @@ import autoputAltina from '../assets/slike/slep-stojanovic-autoput-novi-banovci-
 import staraPazovaElektricar from '../assets/slike/slep-stojanovic-stara-pazova-autoelektricar.jpg';
 import stariBanovciUtovarPazova from '../assets/slike/slep-stojanovic-stari-banovci-utovar-stara-pazova.jpg';
 import beogradStariBanovci from '../assets/slike/slep-stojanovic-beograd-stari-banovci-prevoz.jpg';
+import noviBanovciPazovaSuv from '../assets/slike/slep-stojanovic-novi-banovci-stara-pazova-suv.jpg';
 import logo from '../assets/slike/logo-slep-stojanovic.jpg';
 
 type Slika = { src: ImageMetadata; alt: string; opis?: string };
@@ -156,6 +157,11 @@ export const slike = {
     alt: 'Istovar automobila sa šlep vozila kod auto-električara u Staroj Pazovi – Šlep Stojanović',
     opis: 'Stari Banovci → auto-električar u Staroj Pazovi.',
   },
+  noviBanovciPazovaSuv: {
+    src: noviBanovciPazovaSuv,
+    alt: 'Prevoz SUV vozila na šlepu iz Novih Banovaca do auto-mehaničara u Staroj Pazovi – Šlep Stojanović',
+    opis: 'Novi Banovci → mehaničar u Staroj Pazovi: prevoz SUV-a.',
+  },
   beogradStariBanovci: {
     src: beogradStariBanovci,
     alt: 'Šlepanje automobila iz Beograda do Starih Banovaca zbog kvara hladnjaka – Šlep Stojanović',
@@ -218,6 +224,7 @@ export type SlikaKljuc = keyof typeof slike;
 export const logoSlika = logo;
 
 export const galerija: Slika[] = [
+  slike.noviBanovciPazovaSuv,
   slike.beogradStariBanovci,
   slike.stariBanovciUtovarPazova,
   slike.staraPazovaElektricar,
