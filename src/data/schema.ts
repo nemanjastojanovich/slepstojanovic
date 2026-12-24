@@ -39,7 +39,7 @@ export const schemaFirma = () => ({
     { '@type': 'Country', name: 'Srbija' },
     { '@type': 'Place', name: 'Evropa' },
   ],
-  paymentAccepted: 'Gotovina, platne kartice (beskontaktno), plaćanje preko računa',
+  paymentAccepted: 'Gotovina, Visa, Mastercard (beskontaktno), plaćanje preko računa',
   currenciesAccepted: 'RSD',
   knowsLanguage: ['sr', 'en'],
   sameAs: [firma.mreze.instagram, firma.mreze.facebook, firma.mreze.googleMape],

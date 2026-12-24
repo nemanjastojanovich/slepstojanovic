@@ -37,7 +37,7 @@ export const pitanjaOpsta: Pitanje[] = [
   {
     pitanje: 'Kako se plaća?',
     odgovor:
-      'Na licu mesta možete platiti gotovinom ili karticom – beskontaktno, a može i telefonom ili satom. Za svaku vožnju izdajemo fiskalni račun, a firme mogu da plate i preko računa.',
+      'Na licu mesta možete platiti gotovinom ili karticom (Visa i Mastercard, beskontaktno), a može i telefonom ili satom. Za svaku vožnju izdajemo fiskalni račun, a firme mogu da plate i preko računa.',
   },
   {
     pitanje: 'Da li dolazite i na autoput?',
