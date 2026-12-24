@@ -35,6 +35,11 @@ export const pitanjaOpsta: Pitanje[] = [
       'Da, za svaku vožnju izdajemo fiskalni račun, koji možete priložiti osiguranju ili firmi. Za firme postoji i mogućnost plaćanja preko računa.',
   },
   {
+    pitanje: 'Kako se plaća?',
+    odgovor:
+      'Na licu mesta možete platiti gotovinom ili karticom – beskontaktno, a može i telefonom ili satom. Za svaku vožnju izdajemo fiskalni račun, a firme mogu da plate i preko računa.',
+  },
+  {
     pitanje: 'Da li dolazite i na autoput?',
     odgovor: 'Da. Dolazimo na autoput Beograd–Novi Sad i autoput Beograd–Zagreb (E70), kao i na obilaznicu oko Beograda. Najbrže stižemo kod Batajnice, Pazove, Inđije, Dobanovaca i Šimanovaca, a dolazimo i dalje – do Novog Sada, Rume, granice i po celoj Srbiji.',
   },
