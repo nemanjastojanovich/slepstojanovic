@@ -24,6 +24,7 @@ export const pitanjaLokacija: Record<string, Pitanje[]> = {
     { pitanje: 'Da li pokrivate industrijsku zonu u Novoj Pazovi?', odgovor: 'Da, dolazimo u industrijsku zonu i na prilazne puteve, kao i na magistralni put i autoput pored Nove Pazove.' },
   ],
   'stara-pazova': [
+    { pitanje: 'Koliko košta šlep u Staroj Pazovi?', odgovor: 'Zavisi od toga odakle i dokle vozimo, i da li je dan, noć ili vikend. Pozovite ili pošaljite lokaciju – cenu kažemo pre polaska i ona važi, bez skrivenih troškova.' },
     { pitanje: 'Pokrivate li sela u opštini Stara Pazova?', odgovor: 'Da, radimo u celoj opštini – Stara i Nova Pazova, Stari i Novi Banovci, Belegiš, Surduk, Golubinci, Krnješevci i Vojka.' },
     { pitanje: 'Možete li da prevezete traktor ili poljoprivrednu mašinu?', odgovor: 'Da, prevozimo traktore, poljoprivredne mašine i mehanizaciju koja staje na platformu. Pre dolaska nam recite tip i približnu težinu mašine.' },
     { pitanje: 'Kako da vam pošaljem lokaciju?', odgovor: 'Preko Vibera ili WhatsApp-a na 063 55 85 81 – podelite trenutnu lokaciju i odmah znamo gde se nalazite.' },
