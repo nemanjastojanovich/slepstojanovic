@@ -36,16 +36,15 @@ const recenzije = [
   <section class="hero">
     <div class="kontejner hero__red">
       <div class="hero__tekst">
-        <p class="hero__nadnaslov">Šlep Stojanović · Banovci · Pazova · Zemun · Autoput</p>
+        <p class="hero__znacka">Šlep služba · Banovci · Pazova · Zemun</p>
         <h1>Šlep služba i pomoć na putu <span>0–24h</span></h1>
         <p class="hero__info">
           <a href={firma.mreze.googleMape} rel="noopener" target="_blank">★★★★★ 5,0 na Google-u</a>
-          <a href="/cenovnik">Lokalni šlep od 4.000 din →</a>
         </p>
         <ul class="hero__oznake">
           <li>Brz dolazak na lice mesta</li>
-          <li>0–24h, vikendom i praznikom</li>
-          <li>Cena unapred</li>
+          <li>Radimo 0–24h, svaki dan</li>
+          <li>Cena poznata unapred</li>
           <li>Plaćanje karticom</li>
         </ul>
         <p class="hero__opis">
@@ -56,9 +55,10 @@ const recenzije = [
           <a href="/lokacije/autoput-beograd-novi-sad">🚨 Stali ste na autoputu? Šlep na autoputu BG–Novi Sad i BG–Zagreb →</a>
         </p>
       </div>
-      <div class="hero__slika">
+      <figure class="hero__slika">
         <Image src={slike.automobil.src} alt={slike.automobil.alt} widths={[480, 800, 1200]} sizes="(min-width: 860px) 50vw, 100vw" loading="eager" fetchpriority="high" />
-      </div>
+        <figcaption>Naše vozilo na terenu</figcaption>
+      </figure>
       <p class="autoput-red autoput-red--telefon">
         <a href="/lokacije/autoput-beograd-novi-sad">🚨 Stali ste na autoputu? Šlep na autoputu BG–Novi Sad i BG–Zagreb →</a>
       </p>
@@ -235,13 +235,6 @@ const recenzije = [
     gap: 36px;
     align-items: center;
   }
-  .hero__nadnaslov {
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-weight: 700;
-    color: #ffb3b8;
-    font-size: 0.85rem;
-  }
   .hero h1 span {
     color: #ff4a55;
     white-space: nowrap;
@@ -250,7 +243,6 @@ const recenzije = [
   /* Na telefonu: kraći vrh da slika kamiona stane na prvi ekran. */
   @media (max-width: 859px) {
     .hero__dugmad,
-    .hero__nadnaslov,
     .autoput-red--racunar {
       display: none;
     }
@@ -261,21 +253,62 @@ const recenzije = [
       margin: 0;
     }
   }
+  .hero__znacka {
+    display: inline-block;
+    margin: 0 0 18px;
+    padding: 7px 14px;
+    border: 1.5px solid rgb(255 255 255 / 0.45);
+    border-radius: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 800;
+    font-size: 0.74rem;
+    color: var(--bela);
+  }
   .hero__oznake {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     list-style: none;
     padding: 0;
-    margin: 0 0 18px;
+    margin: 4px 0 20px;
   }
   .hero__oznake li {
-    padding: 6px 12px;
-    border: 1px solid rgb(255 215 106 / 0.55);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    background: rgb(255 255 255 / 0.08);
+    border: 1px solid rgb(255 255 255 / 0.18);
     border-radius: 999px;
-    color: #ffd76a;
+    color: var(--bela);
     font-weight: 700;
-    font-size: 0.92rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .hero__oznake li::before {
+    content: '✓';
+    color: #ffd76a;
+    font-weight: 900;
+  }
+  .hero__slika {
+    position: relative;
+    margin: 0;
+  }
+  .hero__slika figcaption {
+    position: absolute;
+    left: -6px;
+    bottom: 18px;
+    padding: 7px 14px;
+    background: var(--crvena);
+    color: var(--bela);
+    font-weight: 800;
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 6px;
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.35);
   }
   @media (max-width: 859px) {
     .galerija-mala :global(img:nth-child(3)) {
