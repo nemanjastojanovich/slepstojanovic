@@ -4,26 +4,12 @@ import Osnovni from '../layouts/Osnovni.astro';
 import KontaktDugmad from '../components/KontaktDugmad.astro';
 import CtaTraka from '../components/CtaTraka.astro';
 import Faq from '../components/Faq.astro';
-import Ikonica from '../components/Ikonica.astro';
 import { firma } from '../data/firma';
 import { usluge } from '../data/usluge';
 import { lokacije } from '../data/lokacije';
 import { slike, galerija } from '../data/slike';
 import { pitanjaOpsta } from '../data/pitanja';
 import { schemaFirma, schemaPitanja } from '../data/schema';
-
-const prednosti = [
-  { ikona: 'sat', naslov: '0–24h, svaki dan', tekst: 'Radimo danju i noću, vikendom i praznicima.' },
-  { ikona: 'lokacija', naslov: 'Brzo na terenu', tekst: 'Brzo izlazimo na teren – u Banovcima, Pazovi, Batajnici, Inđiji, Zemunu i na autoputu. Cenu kažemo pre polaska.' },
-  { ikona: 'kamion', naslov: 'Srbija i Evropa', tekst: 'Osim lokalnog šlepa, prevozimo vozila po celoj Srbiji i Evropi.' },
-  { ikona: 'viber', naslov: 'Viber i WhatsApp', tekst: 'Pošaljite lokaciju i slike vozila – brže se dogovaramo.' },
-] as const;
-
-const koraci = [
-  { naslov: 'Pozovite nas', tekst: `Na ${firma.telefon} ili preko Vibera i WhatsApp-a. Recite gde ste i šta se desilo.` },
-  { naslov: 'Dogovorimo prevoz', tekst: 'Kažete nam kuda vozilo treba da ide – servis, kuća ili druga adresa.' },
-  { naslov: 'Dolazimo i prevozimo', tekst: 'Utovarujemo vozilo na platformu i bezbedno ga prevozimo do cilja.' },
-];
 
 const grupe = ['Srem', 'Beograd', 'Autoput'] as const;
 
@@ -54,35 +40,28 @@ const recenzije = [
         <h1>Šlep služba i pomoć na putu <span>0–24h</span></h1>
         <p class="hero__info">
           <a href={firma.mreze.googleMape} rel="noopener" target="_blank">★★★★★ 5,0 na Google-u</a>
-          <span>Brz dolazak na lice mesta · 0–24h, vikendom i praznikom</span>
           <a href="/cenovnik">Lokalni šlep od 4.000 din →</a>
         </p>
+        <ul class="hero__oznake">
+          <li>Brz dolazak na lice mesta</li>
+          <li>0–24h, vikendom i praznikom</li>
+          <li>Cena unapred</li>
+          <li>Plaćanje karticom</li>
+        </ul>
         <p class="hero__opis">
-          Šlepanje automobila, kombija i motora posle kvara ili udesa, prevoz traktora i mehanizacije i prevoz vozila po
-          Srbiji i iz Evrope. Cenu kažemo pre polaska, a možete platiti i karticom.
+          Šlepanje automobila, kombija i motora posle kvara ili udesa – lokalno, po Srbiji i iz Evrope.
         </p>
         <div class="hero__dugmad"><KontaktDugmad svetla /></div>
-        <p class="autoput-red">
+        <p class="autoput-red autoput-red--racunar">
           <a href="/lokacije/autoput-beograd-novi-sad">🚨 Stali ste na autoputu? Šlep na autoputu BG–Novi Sad i BG–Zagreb →</a>
         </p>
       </div>
       <div class="hero__slika">
         <Image src={slike.automobil.src} alt={slike.automobil.alt} widths={[480, 800, 1200]} sizes="(min-width: 860px) 50vw, 100vw" loading="eager" fetchpriority="high" />
       </div>
-    </div>
-  </section>
-
-  <section class="sekcija">
-    <div class="kontejner mreza prednosti">
-      {
-        prednosti.map((p) => (
-          <div class="prednost">
-            <span class="prednost__ikona"><Ikonica ime={p.ikona} /></span>
-            <h2 class="h3">{p.naslov}</h2>
-            <p>{p.tekst}</p>
-          </div>
-        ))
-      }
+      <p class="autoput-red autoput-red--telefon">
+        <a href="/lokacije/autoput-beograd-novi-sad">🚨 Stali ste na autoputu? Šlep na autoputu BG–Novi Sad i BG–Zagreb →</a>
+      </p>
     </div>
   </section>
 
@@ -103,29 +82,13 @@ const recenzije = [
     </div>
   </section>
 
-  <section class="sekcija">
+  <section class="sekcija" id="oblast-rada">
     <div class="kontejner">
-      <h2 class="naslov-sekcije">Kako radimo</h2>
-      <ol class="koraci">
-        {
-          koraci.map((k) => (
-            <li>
-              <h3>{k.naslov}</h3>
-              <p>{k.tekst}</p>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
-
-  <section class="sekcija sekcija--siva" id="oblast-rada">
-    <div class="kontejner dve-kolone">
       <div>
         <h2 class="naslov-sekcije">Gde radimo</h2>
         <p class="podnaslov">
-          Sedište nam je u Starim Banovcima. Pokrivamo celu okolinu Banovaca i Beograd, a vozila prevozimo i po celoj
-          Srbiji i Evropi.
+          Sedište nam je u Starim Banovcima (<a href={firma.mreze.googleMape} rel="noopener" target="_blank">mapa</a>).
+          Pokrivamo celu okolinu Banovaca i Beograd, a vozila prevozimo i po celoj Srbiji i Evropi.
         </p>
         <p class="napomena-pretraga">
           Treba vam šlep služba u blizini? Šlep Stojanović radi 0–24h za Zemun, Batajnicu, Novi Beograd, Pazovu,
@@ -148,18 +111,10 @@ const recenzije = [
           ))
         }
       </div>
-      <div class="mapa">
-        <iframe
-          title="Mapa – Šlep Stojanović, Stari Banovci"
-          src={firma.googleMapaEmbed(120000)}
-          loading="lazy"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen></iframe>
-      </div>
     </div>
   </section>
 
-  <section class="sekcija">
+  <section class="sekcija sekcija--siva">
     <div class="kontejner">
       <h2 class="naslov-sekcije">Sa terena</h2>
       <div class="galerija-mala">
@@ -292,8 +247,38 @@ const recenzije = [
     white-space: nowrap;
   }
   /* Na telefonu su Pozovi / Viber / WhatsApp stalno u traci na dnu ekrana, pa ih u vrhu ne dupliramo. */
+  /* Na telefonu: kraći vrh da slika kamiona stane na prvi ekran. */
   @media (max-width: 859px) {
-    .hero__dugmad {
+    .hero__dugmad,
+    .hero__nadnaslov,
+    .autoput-red--racunar {
+      display: none;
+    }
+    .hero__red {
+      gap: 20px;
+    }
+    .autoput-red--telefon {
+      margin: 0;
+    }
+  }
+  .hero__oznake {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px;
+  }
+  .hero__oznake li {
+    padding: 6px 12px;
+    border: 1px solid rgb(255 215 106 / 0.55);
+    border-radius: 999px;
+    color: #ffd76a;
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+  @media (max-width: 859px) {
+    .galerija-mala :global(img:nth-child(3)) {
       display: none;
     }
   }
@@ -322,6 +307,9 @@ const recenzije = [
   @media (min-width: 860px) {
     .hero__red {
       grid-template-columns: 1.1fr 1fr;
+    }
+    .autoput-red--telefon {
+      display: none;
     }
   }
   .prednost__ikona {
