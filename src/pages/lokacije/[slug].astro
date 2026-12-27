@@ -1,7 +1,7 @@
 ---
 import Osnovni from '../../layouts/Osnovni.astro';
 import CtaTraka from '../../components/CtaTraka.astro';
-import KontaktDugmad from '../../components/KontaktDugmad.astro';
+import HeroSlika from '../../components/HeroSlika.astro';
 import Faq from '../../components/Faq.astro';
 import { lokacije, nadjiLokaciju, type Lokacija } from '../../data/lokacije';
 import { usluge } from '../../data/usluge';
@@ -9,7 +9,6 @@ import { schemaFirma, schemaUsluga, schemaPitanja } from '../../data/schema';
 import { pitanjaLokacija } from '../../data/pitanjaLokacija';
 import { slike } from '../../data/slike';
 import { Image } from 'astro:assets';
-import { firma } from '../../data/firma';
 
 export function getStaticPaths() {
   return lokacije.map((l) => ({ params: { slug: l.slug }, props: { lokacija: l } }));
@@ -54,30 +53,13 @@ const mrvice = [
 ---
 
 <Osnovni title={lokacija.title} description={lokacija.description} mrvice={mrvice} schema={sheme}>
-  <section class="hero-mali">
-    <div class="kontejner hero-lok">
-      <div>
-        <nav class="mrvice" aria-label="Putanja">
-          <ol>
-            {mrvice.map((m, i) => (i === mrvice.length - 1 ? <li aria-current="page">{m.naziv}</li> : <li><a href={m.url}>{m.naziv}</a></li>))}
-          </ol>
-        </nav>
-        <h1>{h1}</h1>
-        <p class="hero-info">
-          <a href={firma.mreze.googleMape} rel="noopener" target="_blank">★★★★★ 5,0 · {firma.brojRecenzija} Google recenzija</a>
-        </p>
-        <ul class="hero-oznake">
-          {oznake.map((o) => <li>{o}</li>)}
-        </ul>
-        <p class="podnaslov">Šlepanje vozila i pomoć na putu {lokacija.uMestu} – danju i noću, svakog dana.</p>
-        <div class="hero-lok__dugmad"><KontaktDugmad svetla /></div>
-      </div>
-      <figure class="hero-lok__slika">
-        <Image src={slikaVrh.src} alt={slikaVrh.alt} widths={[480, 800]} sizes="(min-width: 860px) 45vw, 100vw" loading="eager" fetchpriority="high" />
-        <figcaption>Naše vozilo na terenu</figcaption>
-      </figure>
-    </div>
-  </section>
+  <HeroSlika
+    naslov={h1}
+    mrvice={mrvice}
+    oznake={oznake}
+    podnaslov={`Šlepanje vozila i pomoć na putu ${lokacija.uMestu} – danju i noću, svakog dana.`}
+    slika={slikaVrh}
+  />
 
   <section class="sekcija">
     <div class="kontejner dve-kolone">
@@ -144,95 +126,5 @@ const mrvice = [
     margin-top: 8px;
     font-size: 0.92rem;
     color: var(--siva-tekst);
-  }
-</style>
-
-<style>
-  .hero-lok {
-    display: grid;
-    gap: 24px;
-    align-items: center;
-  }
-  @media (min-width: 860px) {
-    .hero-lok {
-      grid-template-columns: 1.1fr 1fr;
-      gap: 40px;
-    }
-  }
-  /* Na telefonu su dugmad stalno u traci na dnu ekrana. */
-  @media (max-width: 859px) {
-    .hero-lok__dugmad {
-      display: none;
-    }
-  }
-  .hero-oznake {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    list-style: none;
-    padding: 0;
-    margin: 4px 0 18px;
-  }
-  .hero-oznake li {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 8px 14px;
-    background: rgb(255 255 255 / 0.08);
-    border: 1px solid rgb(255 255 255 / 0.18);
-    border-radius: 999px;
-    color: var(--bela);
-    font-weight: 700;
-    font-size: 0.78rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-  .hero-oznake li::before {
-    content: '✓';
-    color: #ffd76a;
-    font-weight: 900;
-  }
-  .hero-lok__slika {
-    position: relative;
-    margin: 0;
-  }
-  .hero-lok__slika :global(img) {
-    width: 100%;
-    height: auto;
-    border-radius: var(--radius);
-    border: 4px solid var(--bela);
-    box-shadow: 0 20px 50px rgb(0 0 0 / 0.4);
-  }
-  .hero-lok__slika figcaption {
-    position: absolute;
-    left: -6px;
-    bottom: 18px;
-    padding: 7px 14px;
-    background: var(--crvena);
-    color: var(--bela);
-    font-weight: 800;
-    font-size: 0.74rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    border-radius: 6px;
-    box-shadow: 0 6px 18px rgb(0 0 0 / 0.35);
-  }
-  .hero-info {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 18px;
-    margin: 0 0 20px;
-    font-weight: 700;
-    color: #ffd76a;
-  }
-  .hero-info a {
-    color: inherit;
-    text-decoration: none;
-  }
-  .hero-info a:hover {
-    text-decoration: underline;
-  }
-  .hero-info span {
-    color: var(--bela);
   }
 </style>

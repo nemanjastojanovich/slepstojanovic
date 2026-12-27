@@ -1,7 +1,6 @@
 ---
-import { Image } from 'astro:assets';
 import Osnovni from '../../layouts/Osnovni.astro';
-import HeroMali from '../../components/HeroMali.astro';
+import HeroSlika from '../../components/HeroSlika.astro';
 import CtaTraka from '../../components/CtaTraka.astro';
 import Faq from '../../components/Faq.astro';
 import { usluge, type Usluga } from '../../data/usluge';
@@ -22,6 +21,17 @@ const { usluga } = Astro.props;
 const url = `${firma.sajt}/usluge/${usluga.slug}`;
 const slika = slike[usluga.slika];
 const ostale = usluge.filter((u) => u.slug !== usluga.slug);
+// Prva oznaka govori o samoj usluzi, ostale su zajedničke.
+const prvaOznaka: Record<string, string> = {
+  'slepanje-vozila': 'Auto, kombi, motor',
+  'pomoc-na-putu': 'Brz dolazak na lice mesta',
+  'transport-mehanizacije': 'Traktori i mašine na platformi',
+  'prevoz-srbija-evropa': 'Srbija i cela Evropa',
+};
+const oznake =
+  usluga.slug === 'prevoz-srbija-evropa'
+    ? [prvaOznaka[usluga.slug], 'Prevoz na platformi', 'Cena poznata unapred', 'Plaćanje karticom']
+    : [prvaOznaka[usluga.slug] ?? 'Brz dolazak na lice mesta', 'Radimo 0–24h, svaki dan', 'Cena poznata unapred', 'Plaćanje karticom'];
 const mrvice = [
   { naziv: 'Početna', url: '/' },
   { naziv: 'Usluge', url: '/#usluge' },
@@ -35,7 +45,7 @@ const mrvice = [
   mrvice={mrvice}
   schema={[schemaFirma(), schemaUsluga(usluga.naziv, usluga.description, url), schemaPitanja(usluga.pitanja)]}
 >
-  <HeroMali naslov={usluga.h1} podnaslov={usluga.uvod} mrvice={mrvice} />
+  <HeroSlika naslov={usluga.h1} mrvice={mrvice} oznake={oznake} podnaslov={usluga.uvod} slika={slika} />
 
   <section class="sekcija">
     <div class="kontejner dve-kolone">
@@ -54,8 +64,7 @@ const mrvice = [
         </ul>
       </div>
       <aside>
-        <Image src={slika.src} alt={slika.alt} widths={[400, 700]} sizes="(min-width: 860px) 40vw, 100vw" class="zaobljena" />
-        <div class="kartica" style="margin-top:20px">
+        <div class="kartica">
           <h3>Gde radimo</h3>
           <p>
             {lokacije.map((l, i) => (
@@ -79,8 +88,8 @@ const mrvice = [
       <div class="mreza">
         {
           ostale.map((u) => (
-            <article class="kartica">
-              <h3>{u.naziv}</h3>
+            <article class="kartica usluga">
+              <h3><a href={`/usluge/${u.slug}`}>{u.naziv}</a></h3>
               <p>{u.kratko}</p>
               <a class="vise" href={`/usluge/${u.slug}`}>Saznajte više →</a>
             </article>
