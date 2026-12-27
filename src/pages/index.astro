@@ -56,18 +56,14 @@ const recenzije = [
           <a href={firma.mreze.googleMape} rel="noopener" target="_blank">★★★★★ 5,0 na Google-u</a>
           <span>Brz izlazak na teren · 0–24h, vikendom i praznikom</span>
         </p>
-        <div class="autoput-traka">
-          <p>
-            <strong>🚨 Stali ste na autoputu?</strong> Beograd–Novi Sad ili Beograd–Zagreb – pozovite
-            <a href={firma.telefonLink}>{firma.telefon}</a> ili pošaljite lokaciju.
-          </p>
-          <a class="autoput-traka__vise" href="/lokacije/autoput-beograd-novi-sad">Više o šlepu na autoputu →</a>
-        </div>
         <p class="hero__opis">
           Šlepanje automobila, kombija i motora posle kvara ili udesa, prevoz traktora i mehanizacije i prevoz vozila po
           Srbiji i iz Evrope.
         </p>
         <KontaktDugmad svetla />
+        <p class="autoput-red">
+          <a href="/lokacije/autoput-beograd-novi-sad">🚨 Stali ste na autoputu? Šlep na autoputu BG–Novi Sad i BG–Zagreb →</a>
+        </p>
       </div>
       <div class="hero__slika">
         <Image src={slike.automobil.src} alt={slike.automobil.alt} widths={[480, 800, 1200]} sizes="(min-width: 860px) 50vw, 100vw" loading="eager" fetchpriority="high" />
@@ -294,28 +290,16 @@ const recenzije = [
     color: #ff4a55;
     white-space: nowrap;
   }
-  .autoput-traka {
-    margin: 0 0 22px;
-    padding: 14px 16px;
-    border-radius: var(--radius);
-    background: rgb(255 255 255 / 0.1);
-    border-left: 4px solid #ff4a55;
+  .autoput-red {
+    margin: 18px 0 0;
+    font-size: 0.98rem;
     max-width: 560px;
   }
-  .autoput-traka p {
-    margin: 0 0 6px;
-    font-size: 1.02rem;
+  .autoput-red a {
     color: var(--bela);
-  }
-  .autoput-traka a {
-    color: var(--bela);
-    font-weight: 800;
-    white-space: nowrap;
-  }
-  .autoput-traka__vise {
-    font-size: 0.95rem;
+    font-weight: 700;
     text-decoration: underline;
-    font-weight: 600 !important;
+    text-underline-offset: 3px;
   }
   .hero__opis {
     font-size: 1.1rem;
