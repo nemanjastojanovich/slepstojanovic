@@ -54,13 +54,14 @@ const recenzije = [
         <h1>Šlep služba i pomoć na putu <span>0–24h</span></h1>
         <p class="hero__info">
           <a href={firma.mreze.googleMape} rel="noopener" target="_blank">★★★★★ 5,0 na Google-u</a>
-          <span>Brz izlazak na teren · 0–24h, vikendom i praznikom</span>
+          <span>Brz dolazak na lice mesta · 0–24h, vikendom i praznikom</span>
+          <a href="/cenovnik">Lokalni šlep od 4.000 din →</a>
         </p>
         <p class="hero__opis">
           Šlepanje automobila, kombija i motora posle kvara ili udesa, prevoz traktora i mehanizacije i prevoz vozila po
-          Srbiji i iz Evrope.
+          Srbiji i iz Evrope. Cenu kažemo pre polaska, a možete platiti i karticom.
         </p>
-        <KontaktDugmad svetla />
+        <div class="hero__dugmad"><KontaktDugmad svetla /></div>
         <p class="autoput-red">
           <a href="/lokacije/autoput-beograd-novi-sad">🚨 Stali ste na autoputu? Šlep na autoputu BG–Novi Sad i BG–Zagreb →</a>
         </p>
@@ -289,6 +290,12 @@ const recenzije = [
   .hero h1 span {
     color: #ff4a55;
     white-space: nowrap;
+  }
+  /* Na telefonu su Pozovi / Viber / WhatsApp stalno u traci na dnu ekrana, pa ih u vrhu ne dupliramo. */
+  @media (max-width: 859px) {
+    .hero__dugmad {
+      display: none;
+    }
   }
   .autoput-red {
     margin: 18px 0 0;
