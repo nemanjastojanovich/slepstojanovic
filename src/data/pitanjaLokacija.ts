@@ -40,6 +40,7 @@ export const pitanjaLokacija: Record<string, Pitanje[]> = {
     { pitanje: 'Možete li da odvezete vozilo do Beograda?', odgovor: 'Da, vozimo do servisa u Pazovi, Inđiji ili Beogradu, ili do adrese koju vi odredite.' },
   ],
   zemun: [
+    { pitanje: 'Koliko košta šlep u Zemunu?', odgovor: 'Zavisi od toga odakle i dokle vozimo, i da li je dan, noć ili vikend. Pozovite ili pošaljite lokaciju – cenu kažemo pre polaska i ona važi, bez skrivenih troškova.' },
     { pitanje: 'Da li dolazite i u staro jezgro Zemuna?', odgovor: 'Da, dolazimo i u uže ulice starog Zemuna. Ako je pristup težak, recite nam unapred da procenimo kako da priđemo vozilu.' },
     { pitanje: 'Da li vozite do ovlašćenih servisa?', odgovor: 'Da, vozilo vozimo do servisa ili ovlašćenog zastupnika koga vi izaberete, u Zemunu, na Novom Beogradu ili dalje.' },
     { pitanje: 'Radite li vikendom i praznicima?', odgovor: 'Da, radimo 0–24h, svakog dana u godini.' },
