@@ -70,6 +70,25 @@ const sveSheme = mrvice && mrvice.length > 1 ? [...schema, schemaMrvice(mrvice)]
     {firma.umamiId && (
       <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={firma.umamiId} data-domains="slepstojanovic.rs,www.slepstojanovic.rs"></script>
     )}
+    {firma.clarityId && (
+      <script is:inline define:vars={{ clarityId: firma.clarityId }}>
+        // Microsoft Clarity (snimci i toplotne mape). Kolačići isključeni u Clarity podešavanjima.
+        // Učitava se tek posle stranice, samo na pravom domenu, i ne na uređajima gde je ?umami=off.
+        try {
+          var naDomenu = /(^|\.)slepstojanovic\.rs$/.test(location.hostname);
+          var iskljuceno = localStorage.getItem('umami.disabled') === '1';
+          if (naDomenu && !iskljuceno) {
+            window.addEventListener('load', function () {
+              (function (c, l, a, r, i, t, y) {
+                c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+                t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+                y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+              })(window, document, 'clarity', 'script', clarityId);
+            });
+          }
+        } catch (err) {}
+      </script>
+    )}
     <script define:vars={{ konverzija: firma.googleKonverzija }}>
       // Izvor posete: pamti se na prvoj stranici i šalje uz svaki klik na Pozovi / Viber / WhatsApp.
       var izvor = 'Nepoznato';

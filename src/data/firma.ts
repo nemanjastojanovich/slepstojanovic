@@ -33,6 +33,7 @@ export const firma = {
   sajt: 'https://slepstojanovic.rs',
   // Umami statistika (cloud.umami.is) – upiši Website ID. Dok je prazno, praćenje je isključeno.
   umamiId: 'ed19fa1f-f108-4751-a3ac-fabfc0d6b78a',
+  clarityId: 'zzoa27la1b',
   // Google tag (Google Ads) – iz Google Ads → Set up with a Google Tag.
   googleTag: 'GTM-P7DG8PVC',
   // Google Ads konverzija "Contact" – okida se na klik na Pozovi / Viber / WhatsApp.
