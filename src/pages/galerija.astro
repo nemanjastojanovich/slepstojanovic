@@ -23,7 +23,7 @@ const mrvice = [
       {
         galerija.map((s) => (
           <figure>
-            <Image src={s.src} alt={s.alt} widths={[400, 800]} sizes="(min-width: 860px) 33vw, 100vw" class="zaobljena" />
+            <Image src={s.src} alt={s.alt} widths={[400, 800]} sizes="(min-width: 860px) 33vw, 50vw" class="zaobljena" />
             {s.opis && <figcaption>{s.opis}</figcaption>}
           </figure>
         ))
@@ -52,5 +52,15 @@ const mrvice = [
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
+  }
+  @media (max-width: 620px) {
+    .galerija {
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    figcaption {
+      font-size: 0.8rem;
+      margin-top: 4px;
+    }
   }
 </style>

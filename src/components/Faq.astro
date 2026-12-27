@@ -32,7 +32,24 @@ const { pitanja, naslov = 'Česta pitanja' } = Astro.props;
     cursor: pointer;
     font-weight: 700;
     padding: 14px 0;
-    list-style-position: outside;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary::after {
+    content: '+';
+    color: var(--crvena);
+    font-size: 1.4rem;
+    line-height: 1;
+    flex: none;
+  }
+  .faq details[open] summary::after {
+    content: '–';
   }
   .faq details p {
     color: var(--siva-tekst);

@@ -26,6 +26,15 @@ const { naslov, podnaslov, mrvice, dugmad = true, jezik = 'sr' } = Astro.props;
     <h1>{naslov}</h1>
     {podnaslov && <p class="podnaslov">{podnaslov}</p>}
     <slot />
-    {dugmad && <KontaktDugmad svetla jezik={jezik} />}
+    {dugmad && <div class="hero-mali__dugmad"><KontaktDugmad svetla jezik={jezik} /></div>}
   </div>
 </section>
+
+<style>
+  /* Na telefonu dugmad već stoje u donjoj traci za poziv */
+  @media (max-width: 859px) {
+    .hero-mali__dugmad {
+      display: none;
+    }
+  }
+</style>

@@ -36,15 +36,13 @@ const mrvice = [
         grupe.map((g) => (
           <div class="grupa">
             <h2 class="naslov-sekcije">{g.naslov}</h2>
-            <div class="mreza">
+            <div class="lok-mreza">
               {lokacije
                 .filter((l) => l.grupa === g.kljuc)
                 .map((l) => (
-                  <article class="kartica">
-                    <h3>Šlep {l.mesto}</h3>
-                    <p>{l.tekst[0]}</p>
-                    <a class="vise" href={`/lokacije/${l.slug}`}>Više o šlepu {l.uMestu} →</a>
-                  </article>
+                  <a class="lok-kartica" href={`/lokacije/${l.slug}`}>
+                    <span class="lok-kartica__ime">Šlep {l.mesto}</span>
+                  </a>
                 ))}
             </div>
           </div>
@@ -72,14 +70,14 @@ const mrvice = [
 
   <section class="sekcija">
     <div class="kontejner">
-      <h2 class="naslov-sekcije">Mapa</h2>
-      <iframe
-        class="mapa"
-        title="Mapa – Šlep Stojanović, Stari Banovci"
-        src={firma.googleMapaEmbed(120000)}
-        loading="lazy"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen></iframe>
+      <h2 class="naslov-sekcije">Odakle krećemo</h2>
+      <a class="sediste" href={firma.mreze.googleMape} rel="noopener" target="_blank">
+        <span class="sediste__ikona" aria-hidden="true">📍</span>
+        <span>
+          <strong>{firma.adresa.ulica}, {firma.adresa.postanskiBroj} {firma.adresa.mesto}</strong>
+          <span class="sediste__tekst">Između autoputa Beograd–Novi Sad i Beograd–Zagreb · Otvorite u Google mapama →</span>
+        </span>
+      </a>
     </div>
   </section>
 
@@ -99,10 +97,64 @@ const mrvice = [
   .sva-mesta h3 {
     margin-bottom: 4px;
   }
-  .mapa {
-    width: 100%;
-    height: 420px;
-    border: 0;
+  .lok-mreza {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  }
+  .lok-kartica {
+    display: block;
+    position: relative;
+    background: var(--bela);
     border-radius: var(--radius);
+    box-shadow: var(--senka);
+    border-left: 4px solid var(--crvena);
+    padding: 14px 40px 14px 16px;
+    text-decoration: none;
+    color: var(--crna);
+    transition: transform 0.15s ease;
+  }
+  .lok-kartica:hover {
+    transform: translateY(-2px);
+  }
+  .lok-kartica::after {
+    content: '→';
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--crvena);
+    font-weight: 800;
+  }
+  .lok-kartica__ime {
+    display: block;
+    font-weight: 700;
+  }
+  .lok-kartica__okolina {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--siva-tekst);
+    margin-top: 2px;
+  }
+  .sediste {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    background: var(--bela);
+    border-radius: var(--radius);
+    box-shadow: var(--senka);
+    padding: 18px 20px;
+    text-decoration: none;
+    color: var(--crna);
+    max-width: 640px;
+  }
+  .sediste__ikona {
+    font-size: 1.8rem;
+  }
+  .sediste__tekst {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--crvena);
+    margin-top: 2px;
   }
 </style>
