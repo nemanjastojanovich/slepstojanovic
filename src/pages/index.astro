@@ -36,7 +36,7 @@ const recenzije = [
   <section class="hero">
     <div class="kontejner hero__red">
       <div class="hero__tekst">
-        <p class="hero__znacka">Šlep služba · Banovci · Pazova · Zemun</p>
+        <p class="hero__znacka">Banovci · Pazova · Zemun</p>
         <h1>Šlep služba i pomoć na putu <span>0–24h</span></h1>
         <p class="hero__info">
           <a href={firma.mreze.googleMape} rel="noopener" target="_blank">★★★★★ 5,0 na Google-u</a>
@@ -311,7 +311,8 @@ const recenzije = [
     box-shadow: 0 6px 18px rgb(0 0 0 / 0.35);
   }
   @media (max-width: 859px) {
-    .galerija-mala :global(img:nth-child(3)) {
+    .galerija-mala :global(img:nth-child(3)),
+    .recenzija:nth-child(n + 4) {
       display: none;
     }
   }
