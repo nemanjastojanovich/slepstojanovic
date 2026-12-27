@@ -93,7 +93,7 @@ export const lokacije: Lokacija[] = [
       'Plaćanje gotovinom ili karticom (Visa i Mastercard), uz fiskalni račun. Za firme izdajemo račun za plaćanje preko računa.',
       'Radimo u celoj opštini Stara Pazova – u gradu i u svim okolnim selima. Krećemo iz susednih Starih Banovaca, iz iste opštine.',
     ],
-    okolina: ['Nova Pazova', 'Inđija', 'Stari Banovci', 'Belegiš'],
+    okolina: ['Nova Pazova', 'Inđija', 'Stari Banovci', 'Belegiš', 'Vojka'],
     grupa: 'Srem',
     slike: ['staraPazovaElektricar', 'pazovaUtovar', 'noviBanovciPazovaSuv'],
   },
