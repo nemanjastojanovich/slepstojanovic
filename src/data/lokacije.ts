@@ -96,7 +96,7 @@ export const lokacije: Lokacija[] = [
       'Šlep u Staroj Pazovi – u centru grada, u industrijskoj zoni, na putu prema Inđiji i Novoj Pazovi ili kod petlje Stara Pazova na autoputu. Brzo izlazimo na teren, 0–24h, i vikendom i praznikom.',
       'Vozimo do servisa, vulkanizera ili kuće u gradu, ili dalje gde vam treba. Cena je povoljna – kažemo je telefonom pre polaska i ona važi, bez skrivenih troškova.',
       'Plaćanje gotovinom ili karticom (Visa i Mastercard), uz fiskalni račun. Za firme izdajemo račun za plaćanje preko računa.',
-      'Radimo u celoj opštini Stara Pazova – u gradu i u svim okolnim selima. Krećemo iz susednih Starih Banovaca, iz iste opštine.',
+      'Radimo u celoj opštini Stara Pazova – u gradu, u Golubincima, Krnješevcima, Vojki i ostalim selima opštine. Krećemo iz susednih Starih Banovaca, iz iste opštine.',
     ],
     okolina: ['Nova Pazova', 'Inđija', 'Stari Banovci', 'Belegiš', 'Vojka'],
     grupa: 'Srem',

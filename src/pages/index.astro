@@ -39,7 +39,7 @@ const recenzije = [
         <p class="hero__znacka">Banovci · Pazova · Zemun</p>
         <h1>Šlep služba i pomoć na putu <span>0–24h</span></h1>
         <p class="hero__info">
-          <a href={firma.mreze.googleMape} rel="noopener" target="_blank">★★★★★ 5,0 na Google-u</a>
+          <a href={firma.mreze.googleMape} rel="noopener" target="_blank">★★★★★ 5,0 · {firma.brojRecenzija} Google recenzija</a>
         </p>
         <ul class="hero__oznake">
           <li>Brz dolazak na lice mesta</li>
@@ -71,8 +71,8 @@ const recenzije = [
       <div class="mreza">
         {
           usluge.map((u) => (
-            <article class="kartica">
-              <h3>{u.naziv}</h3>
+            <article class="kartica usluga">
+              <h3><a href={`/usluge/${u.slug}`}>{u.naziv}</a></h3>
               <p>{u.kratko}</p>
               <a class="vise" href={`/usluge/${u.slug}`}>Saznajte više →</a>
             </article>
@@ -127,7 +127,7 @@ const recenzije = [
   <section class="sekcija recenzije">
     <div class="kontejner">
       <h2 class="naslov-sekcije">Šta kažu naši klijenti</h2>
-      <p class="podnaslov"><strong>★ 5,0 na Google-u</strong> – utisci klijenata sa našeg Google profila.</p>
+      <p class="podnaslov"><strong>★ 5,0 na Google-u</strong> – {firma.brojRecenzija} recenzija klijenata. Evo nekoliko sa našeg Google profila.</p>
       <div class="recenzije__mreza">
         {
           recenzije.map((r) => (
@@ -443,5 +443,49 @@ const recenzije = [
     aspect-ratio: 4 / 3;
     object-fit: cover;
     width: 100%;
+  }
+
+  /* Usluge – zbijeno na telefonu */
+  .usluga h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  @media (max-width: 700px) {
+    #usluge .mreza {
+      gap: 10px;
+    }
+    .usluga {
+      position: relative;
+      padding: 14px 44px 14px 16px;
+      border-top: 0;
+      border-left: 4px solid var(--crvena);
+    }
+    .usluga::after {
+      content: '→';
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--crvena);
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+    .usluga h3 {
+      font-size: 1.05rem;
+      margin: 0 0 4px;
+    }
+    .usluga h3 a::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+    .usluga p {
+      font-size: 0.9rem;
+      margin: 0;
+      line-height: 1.45;
+    }
+    .usluga .vise {
+      display: none;
+    }
   }
 </style>

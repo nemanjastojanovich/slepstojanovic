@@ -23,6 +23,7 @@ export const firma = {
   maticniBroj: '68851378',
   pib: '116043823',
   radnoVreme: '0–24h, svakog dana',
+  brojRecenzija: '30+',
   mreze: {
     instagram: 'https://www.instagram.com/slep_stojanovic_banovci/',
     facebook: 'https://www.facebook.com/profile.php?id=61595969494710',

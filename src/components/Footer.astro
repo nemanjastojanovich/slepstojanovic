@@ -6,6 +6,13 @@ import Ikonica from './Ikonica.astro';
 
 const { jezik = 'sr' } = Astro.props as { jezik?: 'sr' | 'en' };
 const en = jezik === 'en';
+
+// Kraća imena u futeru (pun naziv ostaje na samoj stranici)
+const kratkoIme: Record<string, string> = {
+  'autoput-beograd-novi-sad': 'autoput BG–NS / BG–ZG',
+  'belegis-surduk-slankamen': 'Belegiš, Surduk, Slankamen',
+  'pecinci-simanovci': 'Pećinci, Šimanovci',
+};
 ---
 
 <footer class="futer">
@@ -14,7 +21,7 @@ const en = jezik === 'en';
       <p class="futer__ime">{firma.ime}</p>
       <p>{en ? 'Towing and roadside assistance 24/7. Belgrade area, Serbia and Europe. We speak English.' : 'Šlep služba i pomoć na putu 0–24h. Srem, Beograd, Srbija i Evropa.'}</p>
       <ul class="futer__kontakt">
-        <li><Ikonica ime="telefon" /><a href={firma.telefonLink}>{en ? firma.telefonMedjunarodni : firma.telefon}</a> (Viber, WhatsApp)</li>
+        <li><Ikonica ime="telefon" /><span><a href={firma.telefonLink}>{en ? firma.telefonMedjunarodni : firma.telefon}</a> (Viber, WhatsApp)</span></li>
         <li><Ikonica ime="mejl" /><a href={`mailto:${firma.email}`}>{firma.email}</a></li>
         <li><Ikonica ime="lokacija" />{firma.adresa.ulica}, {firma.adresa.postanskiBroj} {firma.adresa.mesto}{en ? ', Serbia' : ''}</li>
         <li><Ikonica ime="sat" />{en ? 'Open 24/7, every day' : `Radno vreme: ${firma.radnoVreme}`}</li>
@@ -39,22 +46,22 @@ const en = jezik === 'en';
         </div>
       ) : (
         <>
-    <div>
-      <p class="futer__naslov">Usluge</p>
+    <details class="futer__grupa">
+      <summary class="futer__naslov">Usluge</summary>
       <ul>
         {usluge.map((u) => <li><a href={`/usluge/${u.slug}`}>{u.naziv}</a></li>)}
       </ul>
-    </div>
+    </details>
 
-    <div>
-      <p class="futer__naslov">Lokacije</p>
-      <ul>
-        {lokacije.map((l) => <li><a href={`/lokacije/${l.slug}`}>Šlep {l.mesto}</a></li>)}
+    <details class="futer__grupa futer__grupa--lokacije">
+      <summary class="futer__naslov">Lokacije ({lokacije.length})</summary>
+      <ul class="futer__lokacije">
+        {lokacije.map((l) => <li><a href={`/lokacije/${l.slug}`}>Šlep {kratkoIme[l.slug] ?? l.mesto}</a></li>)}
       </ul>
-    </div>
+    </details>
 
-    <div>
-      <p class="futer__naslov">Informacije</p>
+    <details class="futer__grupa">
+      <summary class="futer__naslov">Informacije</summary>
       <ul>
         <li><a href="/o-nama">O nama</a></li>
         <li><a href="/cenovnik">Cenovnik</a></li>
@@ -64,7 +71,7 @@ const en = jezik === 'en';
         <li><a href="/kontakt">Kontakt</a></li>
         <li><a href="/politika-privatnosti">Politika privatnosti</a></li>
       </ul>
-    </div>
+    </details>
         </>
       )
     }
@@ -76,6 +83,9 @@ const en = jezik === 'en';
       opština {firma.adresa.opstina} · MB {firma.maticniBroj} · PIB {firma.pib}
     </p>
   </div>
+  <script is:inline>
+    if (matchMedia('(min-width: 860px)').matches) document.querySelectorAll('.futer__grupa').forEach((d) => (d.open = true));
+  </script>
 </footer>
 
 <style>
@@ -119,14 +129,14 @@ const en = jezik === 'en';
   .futer__kontakt li {
     display: flex;
     gap: 8px;
-    align-items: center;
-    flex-wrap: wrap;
+    align-items: flex-start;
   }
   .futer__kontakt :global(svg) {
     width: 18px;
     height: 18px;
     color: var(--crvena);
     flex: none;
+    margin-top: 3px;
   }
   .futer__mreze {
     display: flex;
@@ -154,5 +164,76 @@ const en = jezik === 'en';
   }
   .futer__pravno p {
     margin: 0;
+  }
+
+  /* Grupe linkova: na telefonu padajući meniji, na računaru otvorene kolone */
+  .futer__grupa summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  .futer__grupa summary::-webkit-details-marker {
+    display: none;
+  }
+  @media (min-width: 860px) {
+    .futer__mreza {
+      grid-template-columns: 1.3fr 1fr 1.6fr 1fr;
+    }
+    .futer__grupa summary {
+      pointer-events: none;
+    }
+    .futer__lokacije {
+      columns: 2;
+      column-gap: 20px;
+    }
+    .futer__lokacije li {
+      break-inside: avoid;
+    }
+  }
+  @media (max-width: 859px) {
+    .futer {
+      padding-top: 40px;
+    }
+    .futer__mreza {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .futer__mreza > div:first-child {
+      margin-bottom: 24px;
+    }
+    .futer__grupa {
+      border-top: 1px solid rgb(255 255 255 / 0.12);
+    }
+    .futer__grupa:last-child {
+      border-bottom: 1px solid rgb(255 255 255 / 0.12);
+    }
+    .futer__grupa summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      margin: 0;
+    }
+    .futer__grupa summary::after {
+      content: '+';
+      font-size: 1.4rem;
+      line-height: 1;
+      color: var(--crvena);
+    }
+    .futer__grupa[open] summary::after {
+      content: '–';
+    }
+    .futer__grupa ul {
+      padding-bottom: 14px;
+    }
+    .futer__lokacije {
+      columns: 2;
+      column-gap: 16px;
+    }
+    .futer__lokacije li {
+      break-inside: avoid;
+    }
+    .futer__pravno {
+      margin-top: 24px;
+    }
   }
 </style>
