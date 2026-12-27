@@ -178,10 +178,10 @@ export const usluge: Usluga[] = [
     slug: 'prevoz-srbija-evropa',
     naziv: 'Prevoz po Srbiji i Evropi',
     kratko: 'Šlepanje vozila u inostranstvo i iz inostranstva, međugradski prevoz po Srbiji.',
-    title: 'Šlepanje vozila u inostranstvo i po Srbiji | Šlep Stojanović',
+    title: 'Šlepanje vozila iz inostranstva i u inostranstvo | Šlep Stojanović',
     description:
-      'Šlepanje vozila iz inostranstva i u inostranstvo: Mađarska, Hrvatska, Austrija, Nemačka, Grčka. Dovoz auta sa puta ili kupljenog polovnog. Šlep Stojanović: 063 55 85 81.',
-    h1: 'Šlepanje vozila u inostranstvo i po Srbiji',
+      'Šlepanje vozila iz inostranstva i u inostranstvo: Nemačka, Austrija, Italija, Mađarska, Hrvatska, Slovenija, Grčka. Dovoz auta sa puta ili kupljenog polovnog. 063 55 85 81.',
+    h1: 'Šlepanje vozila iz inostranstva i u inostranstvo',
     uvod:
       'Ne radimo samo lokalno. Šlepujemo vozila u inostranstvo i iz inostranstva i prevozimo ih po celoj Srbiji – od međugradskog šlepa do dovoza automobila iz Evrope. Van Srbije trenutno prevozimo automobile i SUV vozila.',
     sekcije: [
@@ -232,6 +232,13 @@ export const usluge: Usluga[] = [
         ],
       },
       {
+        naslov: 'Šlep iz Italije',
+        tekst: [
+          'Preko Slovenije i Hrvatske, autoputem i kroz granični prelaz Batrovci – iz severne Italije (Trst, Venecija, Milano) i drugih mesta. Najčešće za automobile kupljene u Italiji ili one koji su ostali u kvaru na putu.',
+          'Termin i rutu dogovaramo unapred. Pošaljite nam adresu preuzimanja i podatke o vozilu, a cenu kažemo pre polaska.',
+        ],
+      },
+      {
         naslov: 'Šlep iz Grčke',
         tekst: [
           'Duža relacija preko Severne Makedonije – najčešće za automobile koji su ostali u kvaru na letovanju. Cenu i termin dogovaramo pre polaska.',
@@ -249,7 +256,7 @@ export const usluge: Usluga[] = [
       stavke: [
         'Srem i Beograd ↔ cela Srbija',
         'Mađarska, Hrvatska i zemlje regiona ↔ Beograd i Srem',
-        'Austrija, Nemačka i Slovenija ↔ Srbija',
+        'Austrija, Nemačka, Italija i Slovenija ↔ Srbija',
         'Grčka ↔ Srbija (vozila ostala na letovanju)',
         'Granični prelazi Horgoš, Kelebija i Batrovci',
         'Dovoz vozila iz zemalja EU',
@@ -259,7 +266,7 @@ export const usluge: Usluga[] = [
     pitanja: [
       {
         pitanje: 'Da li prevozite vozila iz Nemačke, Austrije i drugih zemalja?',
-        odgovor: 'Da, prevozimo vozila iz zemalja Evrope. Javite nam se unapred da dogovorimo termin.',
+        odgovor: 'Da, prevozimo vozila iz zemalja Evrope – Nemačke, Austrije, Italije, Mađarske, Slovenije, Hrvatske i Grčke. Javite nam se unapred da dogovorimo termin.',
       },
       {
         pitanje: 'Koja dokumenta su potrebna za prevoz iz inostranstva?',

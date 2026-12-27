@@ -292,9 +292,9 @@ export const lokacije: Lokacija[] = [
     mesto: 'Autoput Beograd–Novi Sad i Beograd–Zagreb',
     uMestu: 'na autoputu Beograd–Novi Sad i Beograd–Zagreb',
     dolazak: 'Na autoput izlazimo za 5 min',
-    title: 'Šlep služba na autoputu BG–Novi Sad i BG–Zagreb 0–24h | Šlep Stojanović',
+    title: 'Šlep služba autoput 0–24h – BG–Novi Sad i BG–Zagreb | Šlep Stojanović',
     description:
-      'Kvar na autoputu? Šlep i pomoć na putu 0–24h na autoputu Beograd–Novi Sad i Beograd–Zagreb (E70), do Novog Sada, Rume i dalje. Pozovite 063 55 85 81.',
+      'Šlep služba autoput 0–24h – kvar na autoputu Beograd–Novi Sad ili Beograd–Zagreb (E70)? Brz izlazak na teren, cena unapred. Pozovite 063 55 85 81.',
     tekst: [
       'Sedište nam je u Starim Banovcima, između dva autoputa. Na autoputu Beograd–Novi Sad najčešće intervenišemo na deonici od Beograda, preko Batajnice i Pazove, do Inđije, a dolazimo i dalje – do Novog Sada i po celoj Srbiji.',
       'Na autoputu Beograd–Zagreb (E70) najčešće radimo na deonici od Novog Beograda, preko petlje Dobanovci i Surčina, do naplatne stanice Šimanovci i izlaza za Pećince, a po potrebi i dalje ka Rumi i Sremskoj Mitrovici. Dolazimo i na obilaznicu oko Beograda.',
