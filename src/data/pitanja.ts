@@ -13,7 +13,7 @@ export const pitanjaOpsta: Pitanje[] = [
   {
     pitanje: 'Za koliko stižete?',
     odgovor:
-      'Stari Banovci su odmah pored autoputa, pa na autoput izlazimo za oko 5 minuta. Do Novih Banovaca stižemo za 5–10 minuta, do Nove i Stare Pazove za 10–15 minuta, do Batajnice i Inđije obično za 15–20 minuta, do Zemuna i Novog Beograda za 20–30 minuta, a do Surčina za oko pola sata. Ako smo u tom trenutku na drugoj vožnji, odmah vam kažemo tačno vreme dolaska.',
+      'Brzo izlazimo na teren – 0–24h, i vikendom i praznikom. Stari Banovci su odmah pored autoputa, pa brzo stižemo i do Pazove, Batajnice, Inđije i Zemuna. Pri pozivu vam kažemo tačno vreme dolaska do vas.',
   },
   {
     pitanje: 'Koliko košta šlep?',
